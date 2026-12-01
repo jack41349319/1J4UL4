@@ -1,6 +1,4 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
+<html lang="zh-Hant"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="dashboard">
@@ -8,8 +6,8 @@
   <title>乳品殺菌與包裝技術交流｜專案管理與技術決策儀表板</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&amp;family=IBM+Plex+Sans:wght@300;400;500;600;700&amp;family=Noto+Sans+TC:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
 
@@ -796,7 +794,74 @@
       }
     }
   </style>
-</head>
+<style id="image-palette">
+/* Image-inspired palette preview: visual styles only; content and behavior unchanged. */
+:root {
+  color-scheme: light;
+  --background: #f3efe6;
+  --surface-container-low: #f8f5ee;
+  --surface-container: #eee9df;
+  --surface-container-high: #e1dbcf;
+  --on-surface: #1b1b1b;
+  --on-surface-variant: #4b4944;
+  --outline: #1b1b1b;
+  --outline-variant: #c9c1b4;
+  --primary: #c63724;
+  --primary-hover: #a92d1e;
+  --primary-text-safe: #a92d1e;
+  --on-primary: #fffaf1;
+  --primary-container: #f2d8d0;
+  --on-primary-container: #1b1b1b;
+  --secondary: #219b67;
+  --tertiary: #1b8f61;
+  --error: #c63724;
+  --on-error: #fffaf1;
+  --positive: #219b67;
+  --positive-container: #deeee3;
+  --warning: #bd6a1d;
+  --warning-container: #f2e2c9;
+  --error-container: #f1d7cf;
+  --focus: #c63724;
+  --data-1: #c63724;
+  --data-2: #219b67;
+  --data-3: #557365;
+  --data-4: #a74a38;
+  --data-context: #8d887e;
+  --rounded: 0;
+  --rounded-lg: 0;
+  --rounded-full: 0.125rem;
+  --shadow-1: none;
+  --shadow-2: none;
+  --rule: 1px solid var(--outline-variant);
+  --field-rule: 1px solid var(--outline);
+  --indicator: 3px solid var(--primary);
+  --indicator-positive: 3px solid var(--positive);
+  --indicator-warning: 3px solid var(--warning);
+  --indicator-error: 3px solid var(--error);
+  --indicator-info: 3px solid var(--primary);
+}
+html, body { background: var(--background); color: var(--on-surface); }
+body { background-image: none; }
+.masthead, .status-banner, .kpi-card, .workstream-card, .simulator-card, .chart-card, .matrix-card, .todo-card, .todo-form, .empty-state { box-shadow: none; }
+.masthead, .status-banner { border-color: var(--outline); }
+.status-banner { background: var(--positive-container); }
+.kpi-card:nth-child(1) .kpi-value, .kpi-card:nth-child(2) .kpi-value { color: var(--primary); }
+.kpi-card:nth-child(3) .kpi-value, .kpi-card:nth-child(4) .kpi-value, .kpi-todo-card .kpi-value { color: var(--positive); }
+.section-kicker, .section-index, .eyebrow, .label, .meta-label { color: var(--primary); }
+button, .tab-btn.is-active, input[type="range"]::-webkit-slider-thumb { background-color: var(--primary); border-color: var(--primary); }
+button:hover, .tab-btn.is-active:hover { background-color: var(--primary-hover); }
+button.secondary, .tab-btn:not(.is-active) { color: var(--on-surface); background: var(--surface-container-low); border-color: var(--outline); }
+button.secondary:hover, .tab-btn:not(.is-active):hover { background: var(--surface-container-high); }
+.workstream-card, .simulator-card, .chart-card, .matrix-card, .todo-card, .todo-form { background: var(--surface-container-low); border-color: var(--outline); }
+.workstream-card:nth-child(even), .todo-item:nth-child(even) { background: var(--positive-container); }
+.todo-item { border-color: var(--outline-variant); }
+input, select, textarea { background: var(--surface-container-low); color: var(--on-surface); border-color: var(--outline); }
+:focus-visible { outline-color: var(--primary); }
+.table-wrap table, .compat-table { border-color: var(--outline); }
+.compat-table th { background: var(--surface-container-high); color: var(--on-surface); }
+.compat-table td { border-color: var(--outline-variant); }
+.footer-note { border-color: var(--outline); color: var(--on-surface-variant); }
+</style></head>
 <body>
   <main class="page-grid">
     <!-- 1. MASTHEAD -->
@@ -815,11 +880,11 @@
       </div>
       <div class="masthead-actions">
         <button type="button" class="btn btn-secondary" onclick="exportDashboardCsv()">
-          <i data-lucide="download" aria-hidden="true"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="download" aria-hidden="true" class="lucide lucide-download"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>
           <span>匯出 CSV 報告</span>
         </button>
         <button type="button" class="btn btn-ghost" id="btn-reset-all" onclick="handleResetState(this)">
-          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="rotate-ccw" aria-hidden="true" class="lucide lucide-rotate-ccw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
           <span>重設追蹤紀錄</span>
         </button>
       </div>
@@ -869,9 +934,9 @@
             <span class="label-mono">待辦追蹤完成度</span>
             <span class="tag" id="kpi-todo-pct">0%</span>
           </div>
-          <div class="key-value" id="kpi-todo-count">0 / 0</div>
+          <div class="key-value" id="kpi-todo-count">0 / 8</div>
           <div>
-            <p class="helper-text" id="kpi-todo-caption">含會議決議事項與自訂追蹤項</p>
+            <p class="helper-text" id="kpi-todo-caption">尚餘 8 項待追蹤推進</p>
             <div class="kpi-progress-track">
               <div class="kpi-progress-fill" id="kpi-todo-bar" style="width: 0%;"></div>
             </div>
@@ -883,20 +948,20 @@
     <!-- Status / Persistence Notification -->
     <div class="notification-strip" id="status-banner" role="status" aria-live="polite">
       <div class="notification-body">
-        <i data-lucide="info" class="notification-icon" aria-hidden="true"></i>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="info" class="lucide lucide-info notification-icon" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
         <div>
           <strong>決策共識摘要：</strong>
           <span>顧問評估現階段應以「低門檻、模組化放大手工質感」為原則，避免購買過度高速卻閒置的設備；白木耳切忌貿然採用 121°C 高溫後殺以免破壞 18 道慢熬 4 小時的媽媽口感與色澤。</span>
         </div>
       </div>
-      <span class="label-mono" id="save-indicator">狀態同步就緒</span>
+      <span class="label-mono" id="save-indicator">本地模式（預覽狀態）</span>
     </div>
 
     <!-- 3. FOUR CORE WORKSTREAMS (完整呈現七大必要欄位) -->
     <section class="section-block" aria-labelledby="heading-workstreams">
       <div class="section-head">
         <div>
-          <span class="label-mono label-ascii">01 / PROJECT WORKSTREAMS & TECHNICAL MATRIX</span>
+          <span class="label-mono label-ascii">01 / PROJECT WORKSTREAMS &amp; TECHNICAL MATRIX</span>
           <h2 class="section-title" id="heading-workstreams">四大核心專案工作流｜<strong>完整技術決策與執行明細</strong></h2>
         </div>
         <div class="controls-row">
@@ -925,14 +990,178 @@
         <button type="button" class="tab-btn" data-ws-tab="tetrapak" onclick="setWorkstreamTab('tetrapak')">4. 五年利樂包前瞻</button>
       </div>
 
-      <div id="workstream-container" class="workstream-grid"></div>
+      <div id="workstream-container" class="workstream-grid">
+          <article class="ws-card card-wrapper ">
+            <div class="ws-card-header">
+              <div>
+                <div class="ws-field-title" style="margin-bottom: var(--space-xs);">重點項目</div>
+                <h3 class="subhead">羊奶還原奶產線建置（B2B 營業用 900ml / 1000ml）</h3>
+              </div>
+              <span class="tag">短期核心｜明年導入</span>
+            </div>
+
+            <div class="ws-meta-grid">
+              <div class="ws-field">
+                <span class="ws-field-title">計畫日期</span>
+                <p class="ws-field-body">2026 Q4 場勘試煮 → 2027 正式導入（目標年產 30 萬瓶；後年目標擴充 2–3 倍）</p>
+              </div>
+              <div class="ws-field">
+                <span class="ws-field-title">執行人員</span>
+                <p class="ws-field-body">阿琪（需求彙整與內部確認）、莉莉（窗口協作）、顧問團隊（前段規劃與協力充填廠詢價）、現場研發（小鍋試煮）</p>
+              </div>
+            </div>
+
+            <div class="ws-field">
+              <span class="ws-field-title">詳細說明</span>
+              <p class="ws-field-body">協助客戶以羊奶粉進行溶粉調配還原，切入咖啡廳等 B2B 營業用市場，推出 900ml 或 1,000ml 冷藏（或進階 ESL）液態羊奶，並同步評估藉此案將現有 900ml 人工充填升級為自動化產線。</p>
+            </div>
+
+            <div class="ws-field">
+              <span class="ws-field-title">預計執行事項</span>
+              <ul class="ws-action-list"><li>請阿琪整理現行 900ml 製程方塊流程圖（Block Flow）與實際日/週產能回傳顧問</li><li>配置「高速溶解機」處理羊奶粉與糖還原，銜接「200L 二重釜」（熱水間接升溫防焦底）與板片冷卻降溫至 4°C（最高 10°C）</li><li>向協力廠商詢價 30–50 BPM 台灣常規「直線式冷充填機」（不經星型輪，瓶身形狀具彈性）</li><li>規劃獨立充填隔間，加裝精密過濾（HEPA / Class 100 概念）維持正壓與空調溫控以抑制落菌</li><li>進行小鍋試煮模擬試驗，確認羊奶粉緩慢升溫後的蛋白質穩定度與風味變化</li></ul>
+            </div>
+
+            <div class="ws-callout">
+              <div class="ws-field-title" style="color: var(--warning); margin-bottom: var(--space-xs);">困難點與風險評估</div>
+              <p class="ws-field-body">明年預估年產 30 萬瓶（每週 2 天 × 日實跑 6 小時 = 624 小時/年），換算僅 481 瓶/時（約 8.3 瓶/分），速度極慢，直接購置高規自動化產線投資回收壓力大；且 4°C 充填需 0–2°C 滷水冰水機（10°C 充填可用 2–4°C 冰水），另乳品含蛋白質在二重釜加熱時易發生「焦底（燒焦結垢）」與水分蒸發減量（如投入 5kg 煮剩 4.8kg）。</p>
+            </div>
+
+            <div class="ws-callout is-note">
+              <div class="ws-field-title" style="color: var(--primary-text-safe); margin-bottom: var(--space-xs);">補充說明與業界對標</div>
+              <p class="ws-field-body">冷藏效期可達 14 天，若導入 ESL（延長貨架期）潔淨充填可拉長至 21 天；多數大廠對外標示 2 週係為壓低客訴風險。若未來轉做「調味保久羊奶」（如巧克力），可採 80°C+ 充入玻璃瓶或 PP 瓶後進殺菌釜後殺（對標嘉南羊乳、高屏羊奶、國農模式，效期可達 8–12 個月或 1 年以上）。中和廠現況為人工裝籃冷藏，暫不需高價自動裝箱機。</p>
+            </div>
+          </article>
+        
+          <article class="ws-card card-wrapper ">
+            <div class="ws-card-header">
+              <div>
+                <div class="ws-field-title" style="margin-bottom: var(--space-xs);">重點項目</div>
+                <h3 class="subhead">白木耳飲產線自動化與效期延長（900ml 升級 &amp; 200ml 超商新品）</h3>
+              </div>
+              <span class="tag tag-warning">品牌主力｜通路擴張</span>
+            </div>
+
+            <div class="ws-meta-grid">
+              <div class="ws-field">
+                <span class="ws-field-title">計畫日期</span>
+                <p class="ws-field-body">2026-12 現場訪廠評估製程動線 → 2027 Q1–Q2 通路打樣與設備選型定案</p>
+              </div>
+              <div class="ws-field">
+                <span class="ws-field-title">執行人員</span>
+                <p class="ws-field-body">老闆（決策通路區隔與投資上限）、阿琪（對接全家/萊爾富規格）、現場熬煮媽媽團隊、顧問團隊（二重釜與 Piston 充填規劃）</p>
+              </div>
+            </div>
+
+            <div class="ws-field">
+              <span class="ws-field-title">詳細說明</span>
+              <p class="ws-field-body">現有明星產品「白木耳飲」維持手工切 2–3cm 固形物與 18 道慢熬 4 小時特色（主要供應棉花田等有機與高單價通路）；同步規劃 200ml 平價新品（30–40 元或 50–60 元級距）以進軍萊爾富、全家等便利商店通路。</p>
+            </div>
+
+            <div class="ws-field">
+              <span class="ws-field-title">預計執行事項</span>
+              <ul class="ws-action-list"><li>評估以「200L 二重釜（搭配可調溫、定時、調速馬達）」取代現有 20kg 一鍋一鍋人工攪拌熬煮，放大為單批 1–2 噸產能</li><li>確認白木耳 2–3cm 固形物比例與黏度，請協力廠確認 Piston（活塞式）充填頭是否可順暢抽吸不卡料</li><li>針對熱充填改善後段滅菌流程：充填鎖蓋後新增「倒瓶／躺平 30 秒」利用料溫殺菌瓶蓋，再進噴淋冷卻或水浴槽降溫至 30–45°C 以下</li><li>區分雙軌產品線：現有高價手工線主打新鮮與潔淨充填微調延長效期；200ml 超商新品線則評估洽詢食科所進行中心穿透與殺菌釜「後殺」測試</li><li>評估輔助抑菌手段：無菌水／氣吹／UV 燈照瓶蓋（對標統一、光泉）、或探討極微量調酸與回溫機方案</li></ul>
+            </div>
+
+            <div class="ws-callout">
+              <div class="ws-field-title" style="color: var(--warning); margin-bottom: var(--space-xs);">困難點與風險評估</div>
+              <p class="ws-field-body">競品「歐卡桑」（委由台南一拳代工）在全聯標示效期達 3 個月，迫使我方思考拉長效期至 1–2 個月以上；然而商業無菌後殺要求中心穿透達 121°C 以上，將直接導致白木耳過熟軟爛、失去脆彈口感與顏色發黃暗沉（得與失的取捨）。另白木耳瓶身為老闆自開「圓形 5 號 PP 瓶」（改善早期公版矩形瓶易割嘴問題），標籤為裁型自黏貼紙，換線需兼顧瓶型相容。</p>
+            </div>
+
+            <div class="ws-callout is-note">
+              <div class="ws-field-title" style="color: var(--primary-text-safe); margin-bottom: var(--space-xs);">補充說明與業界對標</div>
+              <p class="ws-field-body">顧問分享「雪坊優格（中和、1L 賣 700 多元）」與「皇家可口（楊梅龜山冰棒 25 元）」對比案例：高單價養生飲品核心優勢在於手工質感與滿料體驗，不應盲目與買一送一超商飲品拼純速度；超商 30–40 元新品則可接受細碎切丁調整配方以符合大通路成本與長效期要求。</p>
+            </div>
+          </article>
+        
+          <article class="ws-card card-wrapper ">
+            <div class="ws-card-header">
+              <div>
+                <div class="ws-field-title" style="margin-bottom: var(--space-xs);">重點項目</div>
+                <h3 class="subhead">跨產品設備共用性評估（羊奶液態 vs. 白木耳含顆粒）</h3>
+              </div>
+              <span class="tag tag-positive">架構決策｜投資控管</span>
+            </div>
+
+            <div class="ws-meta-grid">
+              <div class="ws-field">
+                <span class="ws-field-title">計畫日期</span>
+                <p class="ws-field-body">2026-12-11 中和廠實地會勘後確認空間配置與分線設計圖</p>
+              </div>
+              <div class="ws-field">
+                <span class="ws-field-title">執行人員</span>
+                <p class="ws-field-body">顧問團隊（製程相容性與廠房動線規劃）、阿琪（盤點中和現有空間與電力蒸汽/熱水條件）</p>
+              </div>
+            </div>
+
+            <div class="ws-field">
+              <span class="ws-field-title">詳細說明</span>
+              <p class="ws-field-body">在「以羊奶新業務為核心購買設備、同時能共用協助白木耳升速」的前提下，逐站拆解前段溶解、殺菌加熱、冷卻、充填與後段貼標包裝之共用可行性，避免買錯設備造成卡料或交叉污染。</p>
+            </div>
+
+            <div class="ws-field">
+              <span class="ws-field-title">預計執行事項</span>
+              <ul class="ws-action-list"><li>採行「前段共用、充填分離」標準架構：共設高攪溶解機與 200L 二重釜（未來產量放大再增設第二台二重釜分開熬煮）</li><li>明確排除「板式殺菌機」共用方案：板片如洗衣板波浪狀，白木耳 2–3cm 顆粒必會塞死板片；小量共用採二重釜，未來大量純液態羊奶再專配板式加熱器</li><li>向充填協力廠確認冷/熱充填共用與單換充填頭的經濟性（顧問初步建議分開兩台獨立充填機）</li><li>保留現有「自黏式貼標機」與「人工裝籃」後段流程，降低初期一次性資本支出</li></ul>
+            </div>
+
+            <div class="ws-callout">
+              <div class="ws-field-title" style="color: var(--warning); margin-bottom: var(--space-xs);">困難點與風險評估</div>
+              <p class="ws-field-body">兩者物性與溫層完全衝突：羊奶屬低黏度液態且必須 4–10°C 低溫充填並嚴控空間落菌；白木耳含黏稠多醣與 2–3cm 大顆粒必須靠 Piston 活塞高溫熱充填。若強行共用同一台充填機，頻繁拆卸 Piston 頭與液態充填頭極不經濟，且大幅增加接觸面污染與過敏原/微生物風險。</p>
+            </div>
+
+            <div class="ws-callout is-note">
+              <div class="ws-field-title" style="color: var(--primary-text-safe); margin-bottom: var(--space-xs);">補充說明與業界對標</div>
+              <p class="ws-field-body">設備投資金額若與初期產能脫鉤將成沉重負債（客戶曾有「蓋廠原估 500 萬最後花到 1,000 萬」的痛點經驗），故顧問強調先以最低門檻的模組化核心（溶粉＋二重釜＋獨立對應充填機）站穩市場，賺錢後再擴充第二台二重釜或升級機械手裝籃。</p>
+            </div>
+          </article>
+        
+          <article class="ws-card card-wrapper ">
+            <div class="ws-card-header">
+              <div>
+                <div class="ws-field-title" style="margin-bottom: var(--space-xs);">重點項目</div>
+                <h3 class="subhead">五年期利樂包（Tetra Pak）無菌充填設廠前瞻評估</h3>
+              </div>
+              <span class="tag tag-neutral">長期前瞻｜5年藍圖</span>
+            </div>
+
+            <div class="ws-meta-grid">
+              <div class="ws-field">
+                <span class="ws-field-title">計畫日期</span>
+                <p class="ws-field-body">2027 Q1 提交五年藍圖評估報告 → 2031（五年期）長期設廠目標</p>
+              </div>
+              <div class="ws-field">
+                <span class="ws-field-title">執行人員</span>
+                <p class="ws-field-body">老闆（長期戰略與資本拍板）、阿琪（彙整 AI 預估與實務比對報告）、顧問團隊（提供前製程系統與大廠對標參考）</p>
+              </div>
+            </div>
+
+            <div class="ws-field">
+              <span class="ws-field-title">詳細說明</span>
+              <p class="ws-field-body">回應老闆交辦的五年長期設廠任務：評估年產 1,500 萬至 1,600 萬瓶（或 200ml 級距 180 萬／660 萬／1,600 萬瓶）之常溫保久乳利樂包無菌充填線所需之設備架構、場地條件與資本預算合理性。</p>
+            </div>
+
+            <div class="ws-field">
+              <span class="ws-field-title">預計執行事項</span>
+              <ul class="ws-action-list"><li>向老闆簡報 1,500–1,600 萬瓶/年換算約需 427–450 瓶/分（或 20,000+ BPH）工業級無菌產線之實務規模</li><li>區分國內兩大無菌鋁箔包體系差異：利樂（Tetra Pak）通常包含前段殺菌＋無菌充填＋後段膜包機/裝箱機整套規劃；SIG 則以充填包裝為主，前製程（羊奶粉還原調配與補重）可搭配顧問公司建置</li><li>確認保久乳法規對「不透光包材」與阻光/穿透要求之替代選項：除利樂磚外，亦可評估「全套標阻光玻璃瓶」（如高健幫摩斯代工豆漿）或「PP 瓶後殺」以降低初期建置門檻</li><li>盤點五年後設廠之土地與無塵室（包材管理、無菌人員管理）準備期程</li></ul>
+            </div>
+
+            <div class="ws-callout">
+              <div class="ws-field-title" style="color: var(--warning); margin-bottom: var(--space-xs);">困難點與風險評估</div>
+              <p class="ws-field-body">資本門檻與包材綁定極為嚴峻：客戶以 AI 試算不含廠房設備投資（180 萬瓶約 1 億、600 萬瓶約 1.5–2 億、1,800 萬瓶超過 3 億）經顧問確認量級吻合，因無菌系統須含無塵室、包材滅菌與高階品管；且利樂包單包賣價低（常需 4 瓶/6 瓶膜包、4 組 24 瓶裝箱如愛之味模式走量），國內僅統一、光泉、味全等大廠運作，與我方現行高毛利手工品牌定位截然不同。</p>
+            </div>
+
+            <div class="ws-callout is-note">
+              <div class="ws-field-title" style="color: var(--primary-text-safe); margin-bottom: var(--space-xs);">補充說明與業界對標</div>
+              <p class="ws-field-body">常溫儲運優勢極大（效期 11–12 個月，完全無冷藏貨架壓力），但對標志同/秀康普茶 500cc 每小時 18 噸（450 BPM）的外銷廠規模，需有明確的 B2B 大客戶或外銷訂單支撐方具備設廠經濟效益。另外保久乳於 300ml 以上與以下有不同法規規範需一併追蹤。</p>
+            </div>
+          </article>
+        </div>
     </section>
 
     <!-- 4. INTERACTIVE CAPACITY SIMULATOR & CAPEX CHART -->
     <section class="section-block" aria-labelledby="heading-analytics">
       <div class="section-head">
         <div>
-          <span class="label-mono label-ascii">02 / CAPACITY MODELING & BENCHMARKING</span>
+          <span class="label-mono label-ascii">02 / CAPACITY MODELING &amp; BENCHMARKING</span>
           <h2 class="section-title" id="heading-analytics">產能節拍動態試算與<strong>投資規模對標分析</strong></h2>
         </div>
       </div>
@@ -985,7 +1214,7 @@
             <select id="sim-bottle-size" class="field-select" onchange="updateSimulator()">
               <option value="200">200 ml（超商通路 / 利樂包規格）</option>
               <option value="900">900 ml（現行圓形 5 號 PP 瓶 / 羊奶營業用）</option>
-              <option value="1000" selected>1,000 ml（B2B 咖啡廳 / 營業用羊奶主力）</option>
+              <option value="1000" selected="">1,000 ml（B2B 咖啡廳 / 營業用羊奶主力）</option>
             </select>
           </div>
 
@@ -1010,7 +1239,7 @@
 
           <div class="panel-nested" id="sim-recommendation">
             <div class="label-mono" style="margin-bottom: var(--space-xs);">設備選型與採購建議</div>
-            <p class="ws-field-body" id="out-rec-text"></p>
+            <p class="ws-field-body" id="out-rec-text"><strong>實務判斷（超低速區間 8.0 BPM）：</strong>實際需求低於 10 瓶/分，若不考慮成長可維持人工；但為因應成長 2–3 倍並替白木耳自動化鋪路，顧問建議採購台灣常規 <strong>30–50 BPM 直線式充填機</strong>＋<strong>200L 二重釜</strong>，不需經過星型輪、成本低且換瓶形狀彈性極高。</p>
           </div>
         </div>
 
@@ -1019,8 +1248,8 @@
           <div class="chart-header">
             <div>
               <span class="label-mono label-ascii">BENCHMARK VISUALIZATION</span>
-              <h3 class="subhead" id="chart-title">各階段產線規模、速度與投資門檻比較</h3>
-              <p class="label-mono" id="chart-unit">單位：預估設備投資下限–上限（百萬台幣）與對應產速（BPM）</p>
+              <h3 class="subhead" id="chart-title">各階段產線規模、目標產速與設備投資門檻</h3>
+              <p class="label-mono" id="chart-unit">左軸：設備投資預算區間（百萬台幣，不含廠房）｜右軸：線體節拍（BPM）</p>
             </div>
             <div class="preset-row" role="group" aria-label="圖表切換">
               <button type="button" class="preset-btn is-active" data-chart-mode="capex" onclick="switchChartMode('capex')">投資門檻與產速</button>
@@ -1028,11 +1257,9 @@
             </div>
           </div>
           <div class="chart-box">
-            <canvas id="benchmarkChart" aria-label="乳品產線投資與效期對標圖表"></canvas>
+            <canvas id="benchmarkChart" aria-label="乳品產線投資與效期對標圖表" width="248" height="412" style="display: block; box-sizing: border-box; height: 330px; width: 199px;"></canvas>
           </div>
-          <p class="helper-text" id="chart-footnote">
-            註：利樂包無菌線（180萬、600萬、1,800萬瓶之 1億 / 1.5–2億 / 3億+ 估算）源自交流會中客戶以 AI 試算並經顧問確認不含無塵廠房與周邊之量級；常規 30–50 BPM 直線式與 200L 二重釜單價待顧問向協力充填廠詢價後補齊。
-          </p>
+          <p class="helper-text" id="chart-footnote">註：利樂包階段（180萬瓶約 1億、600–660萬瓶約 1.5–2億、1,600萬瓶約 3億+）來自會議 AI 評估並經顧問實務印證；直線式 30–50 BPM 與二重釜設備單價將於場勘後由顧問向協力廠詢價補齊。</p>
         </div>
       </div>
     </section>
@@ -1041,7 +1268,7 @@
     <section class="section-block" aria-labelledby="heading-matrix">
       <div class="section-head">
         <div>
-          <span class="label-mono label-ascii">03 / EQUIPMENT COMPATIBILITY & PROCESS AUDIT</span>
+          <span class="label-mono label-ascii">03 / EQUIPMENT COMPATIBILITY &amp; PROCESS AUDIT</span>
           <h2 class="section-title" id="heading-matrix">跨產品設備共用性與<strong>製程差異評估矩陣</strong></h2>
         </div>
         <span class="label-mono">比對標的：羊奶還原奶（液態冷充） vs. 白木耳飲（含 2–3cm 固形物熱充）</span>
@@ -1058,7 +1285,55 @@
               <th>工程困難點與顧問補充建議</th>
             </tr>
           </thead>
-          <tbody id="compat-tbody"></tbody>
+          <tbody id="compat-tbody">
+        <tr>
+          <td><strong>01. 粉體溶解與調配（高速溶解機）</strong></td>
+          <td>必須使用。用於羊奶粉快速還原溶解與配糖調配。</td>
+          <td>無糖版本免用；有糖版本可先於高攪溶解糖水再打入二重釜。</td>
+          <td><span class="tag tag-positive">可共用</span></td>
+          <td>投資門檻合理，可取代人工拆 20kg 小袋糖慢熬，大幅節省前段備料工時；白木耳若怕洗太多設備亦可直接於二重釜投糖。</td>
+        </tr>
+      
+        <tr>
+          <td><strong>02. 熬煮與殺菌（200L 二重釜 vs. 板式）</strong></td>
+          <td>小量可用二重釜（熱水間接升溫）；大量建議改板式殺菌機。</td>
+          <td>必用二重釜或管式殺菌；含 2–3cm 顆粒絕對不能進板式殺菌機。</td>
+          <td><span class="tag tag-warning">前段小量可共用</span></td>
+          <td>板式流道似洗衣板會被木耳塞死；共用二重釜須控溫（熱水取代直通蒸汽）減少焦底，且羊奶會有蒸發濃縮減量問題（5kg 剩約 4.8kg）。</td>
+        </tr>
+      
+        <tr>
+          <td><strong>03. 降溫冷卻（板片冷卻＋冰/滷水機）</strong></td>
+          <td>必備。殺菌後須迅速降至 4°C（最寬 10°C）再充填；4°C 需 0–2°C 滷水機。</td>
+          <td>現行採高溫熱充填，不需前段冷卻，充填完直接進水浴槽降溫。</td>
+          <td><span class="tag tag-neutral">羊奶專用</span></td>
+          <td>法規與大廠標準皆建議 4°C 充填；若廠房初期預算有限做 10°C 充填，冰水機可用 2–4°C 常規冰水而無需滷水系統。</td>
+        </tr>
+      
+        <tr>
+          <td><strong>04. 主充填機（冷液充填 vs. Piston 熱充）</strong></td>
+          <td>純液態低溫充填（4–10°C），強烈建議獨立正壓 HEPA 潔淨充填間與空調。</td>
+          <td>含 2–3cm 固形物且高黏度，須用 Piston（活塞抽吸）充填頭做熱充。</td>
+          <td><span class="tag tag-error">建議分開兩台</span></td>
+          <td>溫層（冷 vs 熱）與物性（純液 vs 大顆粒）差異極大；頻繁換頭拆洗不經濟且增接觸面污染風險。兩線皆建議 30–50 BPM 直線式以維持換瓶彈性。</td>
+        </tr>
+      
+        <tr>
+          <td><strong>05. 瓶蓋滅菌與冷卻（UV / 倒瓶 30 秒 / 後殺）</strong></td>
+          <td>瓶蓋可用 UV 照射（大廠做法）；若做保久羊奶則需 80°C+ 充瓶進殺菌釜後殺。</td>
+          <td>建議熱充後新增「躺平／倒瓶 30 秒」殺菌瓶蓋＋噴淋冷卻至 30–45°C 以下。</td>
+          <td><span class="tag tag-warning">依產品路線選配</span></td>
+          <td>若白木耳欲進超商拉長至 1–3 個月，採 121°C 中心穿透後殺將使木耳軟爛變黃；替代方案為潔淨室 Class 100 充填＋洗瓶（氣吹/無菌水/氯水）＋調酸評估。</td>
+        </tr>
+      
+        <tr>
+          <td><strong>06. 後段貼標與裝籃（自黏貼標機 / 籃裝）</strong></td>
+          <td>買現成公版瓶即可，可沿用廠內現有自黏貼標機與人工裝籃冷藏。</td>
+          <td>自開圓形 5 號 PP 瓶（防舊矩形瓶割嘴），使用裁型自黏貼紙後人工裝籃。</td>
+          <td><span class="tag tag-positive">完全可共用</span></td>
+          <td>目前產速未超過 50 BPM 時人工裝籃最划算；未來量體放大後，再於後端加裝機械手抓瓶入籃即可。</td>
+        </tr>
+      </tbody>
         </table>
       </div>
     </section>
@@ -1067,7 +1342,7 @@
     <section class="section-block" aria-labelledby="heading-todos">
       <div class="section-head">
         <div>
-          <span class="label-mono label-ascii">04 / ACTION TRACKER & FOLLOW-UPS</span>
+          <span class="label-mono label-ascii">04 / ACTION TRACKER &amp; FOLLOW-UPS</span>
           <h2 class="section-title" id="heading-todos">待辦追蹤清單與<strong>後續執行控管</strong></h2>
         </div>
         <div class="controls-row">
@@ -1094,10 +1369,154 @@
 
       <div class="todo-layout">
         <!-- Todo List -->
-        <div id="todo-list-container" style="border-top: var(--rule);"></div>
+        <div id="todo-list-container" style="border-top: var(--rule);">
+          <div class="todo-item ">
+            <label class="todo-check-wrap" aria-label="標記「建立專案 LINE 群組，納入阿琪、莉莉（阿○）與顧問團隊對齊溝通窗口」為已完成">
+              <input type="checkbox" class="todo-checkbox" onchange="toggleTodo('t-1')">
+            </label>
+            <div>
+              <div class="todo-title" style="font-weight: 500;">建立專案 LINE 群組，納入阿琪、莉莉（阿○）與顧問團隊對齊溝通窗口</div>
+              <div class="todo-meta">
+                <span class="tag">羊奶還原奶產線</span>
+                <span class="tag tag-error">高優先</span>
+                <span class="label-mono">執行：阿琪</span>
+                <span class="label-mono">期限：2026-12-01</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-danger-ghost" aria-label="刪除此項" onclick="deleteTodo('t-1')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trash-2" aria-hidden="true" class="lucide lucide-trash-2"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            </button>
+          </div>
+        
+          <div class="todo-item ">
+            <label class="todo-check-wrap" aria-label="標記「整理現有製程方塊流程圖（Block Flow）、實際日/週產量與共用需求文字檔回傳顧問」為已完成">
+              <input type="checkbox" class="todo-checkbox" onchange="toggleTodo('t-2')">
+            </label>
+            <div>
+              <div class="todo-title" style="font-weight: 500;">整理現有製程方塊流程圖（Block Flow）、實際日/週產量與共用需求文字檔回傳顧問</div>
+              <div class="todo-meta">
+                <span class="tag">設備共用性評估</span>
+                <span class="tag tag-error">高優先</span>
+                <span class="label-mono">執行：阿琪</span>
+                <span class="label-mono">期限：2026-12-05</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-danger-ghost" aria-label="刪除此項" onclick="deleteTodo('t-2')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trash-2" aria-hidden="true" class="lucide lucide-trash-2"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            </button>
+          </div>
+        
+          <div class="todo-item ">
+            <label class="todo-check-wrap" aria-label="標記「安排顧問團隊親赴中和工廠（Costco 對面區域）場勘現有 20kg 鍋具與水浴槽動線」為已完成">
+              <input type="checkbox" class="todo-checkbox" onchange="toggleTodo('t-3')">
+            </label>
+            <div>
+              <div class="todo-title" style="font-weight: 500;">安排顧問團隊親赴中和工廠（Costco 對面區域）場勘現有 20kg 鍋具與水浴槽動線</div>
+              <div class="todo-meta">
+                <span class="tag">設備共用性評估</span>
+                <span class="tag tag-error">高優先</span>
+                <span class="label-mono">執行：顧問團隊</span>
+                <span class="label-mono">期限：2026-12-11</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-danger-ghost" aria-label="刪除此項" onclick="deleteTodo('t-3')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trash-2" aria-hidden="true" class="lucide lucide-trash-2"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            </button>
+          </div>
+        
+          <div class="todo-item ">
+            <label class="todo-check-wrap" aria-label="標記「以現有小鍋進行羊奶粉還原試煮（模擬二重釜緩慢熱水升溫），測試焦底與風味變化」為已完成">
+              <input type="checkbox" class="todo-checkbox" onchange="toggleTodo('t-4')">
+            </label>
+            <div>
+              <div class="todo-title" style="font-weight: 500;">以現有小鍋進行羊奶粉還原試煮（模擬二重釜緩慢熱水升溫），測試焦底與風味變化</div>
+              <div class="todo-meta">
+                <span class="tag">羊奶還原奶產線</span>
+                <span class="tag tag-warning">中優先</span>
+                <span class="label-mono">執行：老闆</span>
+                <span class="label-mono">期限：2026-12-18</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-danger-ghost" aria-label="刪除此項" onclick="deleteTodo('t-4')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trash-2" aria-hidden="true" class="lucide lucide-trash-2"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            </button>
+          </div>
+        
+          <div class="todo-item ">
+            <label class="todo-check-wrap" aria-label="標記「量測白木耳 2–3cm 固形物比例與黏度，向協力充填廠詢價 30–50 BPM 直線式充填機（含 Piston 頭與冷充規格）」為已完成">
+              <input type="checkbox" class="todo-checkbox" onchange="toggleTodo('t-5')">
+            </label>
+            <div>
+              <div class="todo-title" style="font-weight: 500;">量測白木耳 2–3cm 固形物比例與黏度，向協力充填廠詢價 30–50 BPM 直線式充填機（含 Piston 頭與冷充規格）</div>
+              <div class="todo-meta">
+                <span class="tag">白木耳自動化與效期</span>
+                <span class="tag tag-error">高優先</span>
+                <span class="label-mono">執行：顧問團隊</span>
+                <span class="label-mono">期限：2026-12-26</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-danger-ghost" aria-label="刪除此項" onclick="deleteTodo('t-5')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trash-2" aria-hidden="true" class="lucide lucide-trash-2"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            </button>
+          </div>
+        
+          <div class="todo-item ">
+            <label class="todo-check-wrap" aria-label="標記「確定全家／萊爾富 200ml 新品定位：比較「潔淨冷充保口感」vs「121°C 後殺長效期」，必要時送食科所測中心穿透」為已完成">
+              <input type="checkbox" class="todo-checkbox" onchange="toggleTodo('t-6')">
+            </label>
+            <div>
+              <div class="todo-title" style="font-weight: 500;">確定全家／萊爾富 200ml 新品定位：比較「潔淨冷充保口感」vs「121°C 後殺長效期」，必要時送食科所測中心穿透</div>
+              <div class="todo-meta">
+                <span class="tag">白木耳自動化與效期</span>
+                <span class="tag tag-warning">中優先</span>
+                <span class="label-mono">執行：老闆</span>
+                <span class="label-mono">期限：2027-01-15</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-danger-ghost" aria-label="刪除此項" onclick="deleteTodo('t-6')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trash-2" aria-hidden="true" class="lucide lucide-trash-2"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            </button>
+          </div>
+        
+          <div class="todo-item ">
+            <label class="todo-check-wrap" aria-label="標記「核對保久乳「不透光包材」與 300ml 上下法規規範（比較套標玻璃瓶、PP 瓶後殺與利樂包方案）」為已完成">
+              <input type="checkbox" class="todo-checkbox" onchange="toggleTodo('t-7')">
+            </label>
+            <div>
+              <div class="todo-title" style="font-weight: 500;">核對保久乳「不透光包材」與 300ml 上下法規規範（比較套標玻璃瓶、PP 瓶後殺與利樂包方案）</div>
+              <div class="todo-meta">
+                <span class="tag">羊奶還原奶產線</span>
+                <span class="tag tag-warning">中優先</span>
+                <span class="label-mono">執行：莉莉</span>
+                <span class="label-mono">期限：2027-01-30</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-danger-ghost" aria-label="刪除此項" onclick="deleteTodo('t-7')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trash-2" aria-hidden="true" class="lucide lucide-trash-2"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            </button>
+          </div>
+        
+          <div class="todo-item ">
+            <label class="todo-check-wrap" aria-label="標記「完成五年期利樂包（1,500–1,600 萬瓶/年、3 億+ 不含廠房）場地與資本預算初估簡報呈報老闆」為已完成">
+              <input type="checkbox" class="todo-checkbox" onchange="toggleTodo('t-8')">
+            </label>
+            <div>
+              <div class="todo-title" style="font-weight: 500;">完成五年期利樂包（1,500–1,600 萬瓶/年、3 億+ 不含廠房）場地與資本預算初估簡報呈報老闆</div>
+              <div class="todo-meta">
+                <span class="tag">五年利樂包前瞻</span>
+                <span class="tag tag-neutral">低優先</span>
+                <span class="label-mono">執行：阿琪</span>
+                <span class="label-mono">期限：2027-02-28</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-danger-ghost" aria-label="刪除此項" onclick="deleteTodo('t-8')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trash-2" aria-hidden="true" class="lucide lucide-trash-2"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            </button>
+          </div>
+        </div>
 
         <!-- Add New Todo Form -->
-        <form class="todo-form" onsubmit="handleAddTodo(event)" novalidate>
+        <form class="todo-form" onsubmit="handleAddTodo(event)" novalidate="">
           <div>
             <span class="label-mono label-ascii">ADD ACTION ITEM</span>
             <h3 class="subhead">新增專案待辦事項</h3>
@@ -1139,13 +1558,13 @@
             <label class="field-label" for="new-todo-priority">優先等級</label>
             <select id="new-todo-priority" class="field-select">
               <option value="high">高優先（立即推進）</option>
-              <option value="medium" selected>中優先（評估驗證）</option>
+              <option value="medium" selected="">中優先（評估驗證）</option>
               <option value="low">低優先（長期前瞻）</option>
             </select>
           </div>
 
           <button type="submit" class="btn btn-primary">
-            <i data-lucide="plus" aria-hidden="true"></i>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" aria-hidden="true" class="lucide lucide-plus"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
             <span>加入待辦清單</span>
           </button>
         </form>
@@ -2180,5 +2599,6 @@
       initApp();
     }
   </script>
-</body>
-</html>
+
+
+</body></html>
