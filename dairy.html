@@ -1,14 +1,2184 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="carbon">
   <title>乳品殺菌與包裝技術交流｜專案管理與技術決策儀表板</title>
-  <meta http-equiv="refresh" content="0; url=./乳品殺菌與包裝技術交流_—_專案執行儀表板.html">
-  <script>window.location.replace('./乳品殺菌與包裝技術交流_—_專案執行儀表板.html');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon light ramp) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --primary-hover: #0353e9;
+      --primary-text-safe: #0043ce;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Semantic tokens */
+      --positive: #198038;
+      --positive-container: #defbe6;
+      --warning: #8a5a00;
+      --warning-container: #fcf4d6;
+      --error-container: #ffd7d9;
+      --focus: #0f62fe;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'IBM Plex Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --indicator-positive: 3px solid var(--positive);
+      --indicator-warning: 3px solid var(--warning);
+      --indicator-error: 3px solid var(--error);
+      --indicator-info: 3px solid var(--primary);
+
+      /* Type scale (Dashboard) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1320px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      letter-spacing: 0;
+      line-height: 1.2;
+      margin: 0;
+    }
+    .headline strong { font-weight: 600; }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 300;
+      line-height: 1.25;
+      margin: 0;
+    }
+    .section-title strong { font-weight: 600; }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .label-mono {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.04em;
+    }
+    .label-ascii {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .helper-text {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.45;
+    }
+    .key-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Header / Masthead */
+    .masthead {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: end;
+    }
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      margin-bottom: var(--space-sm);
+      align-items: center;
+    }
+    .masthead-title {
+      font-size: var(--display-size);
+    }
+    .masthead-subtitle {
+      margin-top: var(--space-sm);
+      max-width: 72ch;
+      color: var(--on-surface-variant);
+    }
+    .masthead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons (Carbon square corners, min 44px touch target) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+      border-radius: 0;
+      border: 1px solid transparent;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding-right: var(--space-md);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container);
+    }
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--error);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+    }
+    .btn-danger-ghost:hover {
+      background: var(--error-container);
+      color: var(--on-surface);
+    }
+    .btn[data-armed="true"] {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Tags (only element using --rounded-full per Carbon) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: 0.75rem;
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag-neutral {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tag-positive {
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+    .tag-warning {
+      background: var(--warning-container);
+      color: var(--on-surface);
+    }
+    .tag-error {
+      background: var(--error-container);
+      color: var(--on-surface);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 2px solid transparent;
+    }
+    .kpi-tile.is-headline {
+      border-bottom: var(--indicator);
+    }
+    .kpi-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .kpi-progress-track {
+      width: 100%;
+      height: 4px;
+      background: var(--surface-container-high);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .kpi-progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Notification banner */
+    .notification-strip {
+      background: var(--surface-container);
+      border-left: var(--indicator-info);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .notification-strip.is-positive { border-left: var(--indicator-positive); }
+    .notification-strip.is-warning { border-left: var(--indicator-warning); }
+    .notification-body {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      flex: 1 1 320px;
+    }
+    .notification-icon {
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Section Header */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Tabs (Carbon baseline + 2px blue indicator) */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: var(--rule);
+    }
+    .tab-btn {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+    .tab-btn.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    /* Inputs & Filters */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 180px;
+      flex: 1 1 200px;
+    }
+    .field-group.is-narrow {
+      flex: 0 1 160px;
+      min-width: 140px;
+    }
+    .field-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .field-input, .field-select {
+      height: 44px;
+      background: var(--surface-container);
+      border: 0;
+      border-bottom: var(--field-rule);
+      padding: 0 var(--space-md);
+      border-radius: 0;
+      font-size: 0.875rem;
+      width: 100%;
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+    .field-input:focus, .field-select:focus {
+      outline: 2px solid var(--focus);
+      outline-offset: -2px;
+    }
+    .field-input.is-error {
+      border-bottom: 2px solid var(--error);
+    }
+    .field-error-msg {
+      font-size: 0.75rem;
+      color: var(--error);
+      min-height: 1rem;
+    }
+
+    /* Workstream Cards (Flat Gray Layers, Carbon 7-field breakdown) */
+    .workstream-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(540px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .ws-card {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      border-left: 3px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .ws-card.is-highlighted {
+      border-left: 3px solid var(--primary);
+    }
+    .ws-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+    .ws-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm) var(--space-md);
+      background: var(--surface-container-high);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .ws-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .ws-field-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .ws-field-body {
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .ws-action-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.9375rem;
+    }
+    .ws-callout {
+      background: var(--background);
+      border-left: var(--indicator-warning);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .ws-callout.is-note {
+      border-left: var(--indicator-info);
+    }
+
+    /* Asymmetric Simulator + Chart Layout */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+    .panel {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .panel-nested {
+      background: var(--surface-container-high);
+      padding: var(--space-md);
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .preset-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      font-size: 0.8125rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .preset-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .preset-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 110px;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .range-input {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .sim-outputs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .sim-metric {
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+    }
+    .sim-metric.is-primary {
+      border-bottom: var(--indicator);
+    }
+    .sim-metric-val {
+      font-family: var(--font-label);
+      font-size: 1.375rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      margin-top: var(--space-xs);
+    }
+
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      background: var(--background);
+      padding: var(--space-md);
+    }
+
+    /* Tables (Carbon zebra striping, gray 20 header, mono numbers right-aligned) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-top: var(--rule);
+    }
+    table.carbon-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+    .carbon-table thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      white-space: nowrap;
+    }
+    .carbon-table tbody tr {
+      background: var(--background);
+      border-bottom: var(--rule);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .carbon-table tbody tr:nth-child(even) {
+      background: var(--surface-container-low);
+    }
+    .carbon-table tbody tr:hover {
+      background: var(--primary-container);
+    }
+    .carbon-table td {
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: top;
+    }
+    .num-col {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .sortable-th {
+      cursor: pointer;
+      user-select: none;
+    }
+    .sortable-th:hover {
+      background: var(--outline-variant);
+    }
+
+    /* Todo Tracker */
+    .todo-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .todo-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: start;
+      padding: var(--space-md);
+      background: var(--background);
+      border-bottom: var(--rule);
+    }
+    .todo-item:nth-child(even) {
+      background: var(--surface-container-low);
+    }
+    .todo-item.is-done {
+      opacity: 0.72;
+    }
+    .todo-item.is-done .todo-title {
+      text-decoration: line-through;
+      color: var(--on-surface-variant);
+    }
+    .todo-check-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .todo-checkbox {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .todo-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+      margin-top: var(--space-xs);
+      align-items: center;
+    }
+    .todo-form {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Empty state */
+    .empty-state {
+      background: var(--surface-container);
+      padding: var(--space-xl);
+      border-left: var(--indicator);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+
+    /* Footer */
+    .footer-note {
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+    }
+
+    /* Container queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .ws-meta-grid { grid-template-columns: 1fr; }
+      .sim-outputs { grid-template-columns: 1fr; }
+      .slider-pair { grid-template-columns: 1fr; }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 960px) {
+      .analytics-grid { grid-template-columns: 1fr; }
+      .todo-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .masthead {
+        grid-template-columns: 1fr;
+      }
+      .workstream-grid {
+        grid-template-columns: 1fr;
+      }
+      .todo-item {
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
 <body>
-  <p>正在開啟儀表板⋯</p>
-  <p><a href="./乳品殺菌與包裝技術交流_—_專案執行儀表板.html">若未自動開啟，請點擊這裡</a></p>
+  <main class="page-grid">
+    <!-- 1. MASTHEAD -->
+    <header class="masthead">
+      <div>
+        <div class="masthead-meta">
+          <span class="tag">技術決策儀表板</span>
+          <span class="label-mono label-ascii">PROJECT: DAIRY-PASTEURIZATION-2026</span>
+          <span class="label-mono label-ascii">BASE DATE: 2026-11-30</span>
+          <span class="label-mono">廠址背景：中和廠（傳統手工升級評估）</span>
+        </div>
+        <h1 class="headline masthead-title">乳品殺菌與包裝技術交流｜<strong>專案管理與技術決策儀表板</strong></h1>
+        <p class="masthead-subtitle">
+          整合瑞光路 208 號技術交流成果，涵蓋 B2B 羊奶還原奶產線建置、白木耳飲自動化與效期延長、跨產品設備共用性評估，以及五年期利樂包無菌充填前瞻投資分析。
+        </p>
+      </div>
+      <div class="masthead-actions">
+        <button type="button" class="btn btn-secondary" onclick="exportDashboardCsv()">
+          <i data-lucide="download" aria-hidden="true"></i>
+          <span>匯出 CSV 報告</span>
+        </button>
+        <button type="button" class="btn btn-ghost" id="btn-reset-all" onclick="handleResetState(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>重設追蹤紀錄</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. HERO KPI CARDS -->
+    <section aria-label="核心指標卡片">
+      <div class="kpi-grid">
+        <article class="kpi-tile is-headline">
+          <div class="kpi-meta">
+            <span class="label-mono">羊奶 B2B 首年目標</span>
+            <span class="tag">核心驅動案</span>
+          </div>
+          <div class="key-value">30 萬瓶<span style="font-size: 0.9rem; color: var(--on-surface-variant);">/年</span></div>
+          <p class="helper-text">每週 2 天 × 6 小時（624 hr/年）換算僅 <strong>8.3 瓶/分</strong>；建議選購 <strong>30–50 BPM</strong> 直線式以保留 2–3 倍擴充餘裕。</p>
+        </article>
+
+        <article class="kpi-tile">
+          <div class="kpi-meta">
+            <span class="label-mono">效期延長目標區間</span>
+            <span class="tag tag-warning">通路關鍵</span>
+          </div>
+          <div class="key-value">14–21 天 <span style="font-size: 0.9rem; color: var(--on-surface-variant);">/ 1–3 月</span></div>
+          <p class="helper-text">羊奶冷藏 14 天（ESL 可達 21 天）；白木耳欲進全家/萊爾富須評估潔淨充填或後殺（競品歐卡桑標示 3 個月）。</p>
+        </article>
+
+        <article class="kpi-tile">
+          <div class="kpi-meta">
+            <span class="label-mono">設備共用架構策略</span>
+            <span class="tag tag-positive">低門檻方案</span>
+          </div>
+          <div class="key-value">前共用 · 後分離</div>
+          <p class="helper-text">高攪溶解機與 200L 二重釜可共用前處理；冷充羊奶（4–10°C）與熱充含固形物白木耳（2–3cm）充填機須分開。</p>
+        </article>
+
+        <article class="kpi-tile">
+          <div class="kpi-meta">
+            <span class="label-mono">五年利樂包無菌評估</span>
+            <span class="tag tag-neutral">2031 長期案</span>
+          </div>
+          <div class="key-value">NT$ 3 億+</div>
+          <p class="helper-text">年產 1,500–1,600 萬瓶對應 <strong>427–450 BPM</strong> 高速無菌線（不含廠房）；前期評估門檻極高。</p>
+        </article>
+
+        <article class="kpi-tile" id="kpi-todo-card">
+          <div class="kpi-meta">
+            <span class="label-mono">待辦追蹤完成度</span>
+            <span class="tag" id="kpi-todo-pct">0%</span>
+          </div>
+          <div class="key-value" id="kpi-todo-count">0 / 0</div>
+          <div>
+            <p class="helper-text" id="kpi-todo-caption">含會議決議事項與自訂追蹤項</p>
+            <div class="kpi-progress-track">
+              <div class="kpi-progress-fill" id="kpi-todo-bar" style="width: 0%;"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Status / Persistence Notification -->
+    <div class="notification-strip" id="status-banner" role="status" aria-live="polite">
+      <div class="notification-body">
+        <i data-lucide="info" class="notification-icon" aria-hidden="true"></i>
+        <div>
+          <strong>決策共識摘要：</strong>
+          <span>顧問評估現階段應以「低門檻、模組化放大手工質感」為原則，避免購買過度高速卻閒置的設備；白木耳切忌貿然採用 121°C 高溫後殺以免破壞 18 道慢熬 4 小時的媽媽口感與色澤。</span>
+        </div>
+      </div>
+      <span class="label-mono" id="save-indicator">狀態同步就緒</span>
+    </div>
+
+    <!-- 3. FOUR CORE WORKSTREAMS (完整呈現七大必要欄位) -->
+    <section class="section-block" aria-labelledby="heading-workstreams">
+      <div class="section-head">
+        <div>
+          <span class="label-mono label-ascii">01 / PROJECT WORKSTREAMS & TECHNICAL MATRIX</span>
+          <h2 class="section-title" id="heading-workstreams">四大核心專案工作流｜<strong>完整技術決策與執行明細</strong></h2>
+        </div>
+        <div class="controls-row">
+          <div class="field-group">
+            <label class="field-label" for="ws-search">關鍵字檢索（項目、人員、困難點、設備）</label>
+            <input type="search" id="ws-search" class="field-input" placeholder="輸入例如：二重釜、阿琪、121度、利樂包…" oninput="handleWorkstreamFilter()">
+          </div>
+          <div class="field-group is-narrow">
+            <label class="field-label" for="ws-owner-filter">執行人員篩選</label>
+            <select id="ws-owner-filter" class="field-select" onchange="handleWorkstreamFilter()">
+              <option value="all">全部人員</option>
+              <option value="阿琪">阿琪</option>
+              <option value="顧問團隊">顧問團隊</option>
+              <option value="莉莉">莉莉</option>
+              <option value="老闆">老闆 / 廠方高層</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-bar" role="tablist" aria-label="專案類別切換">
+        <button type="button" class="tab-btn is-active" data-ws-tab="all" onclick="setWorkstreamTab('all')">全部項目 (4)</button>
+        <button type="button" class="tab-btn" data-ws-tab="goat-milk" onclick="setWorkstreamTab('goat-milk')">1. 羊奶還原奶產線</button>
+        <button type="button" class="tab-btn" data-ws-tab="tremella" onclick="setWorkstreamTab('tremella')">2. 白木耳自動化與效期</button>
+        <button type="button" class="tab-btn" data-ws-tab="sharing" onclick="setWorkstreamTab('sharing')">3. 設備共用性評估</button>
+        <button type="button" class="tab-btn" data-ws-tab="tetrapak" onclick="setWorkstreamTab('tetrapak')">4. 五年利樂包前瞻</button>
+      </div>
+
+      <div id="workstream-container" class="workstream-grid"></div>
+    </section>
+
+    <!-- 4. INTERACTIVE CAPACITY SIMULATOR & CAPEX CHART -->
+    <section class="section-block" aria-labelledby="heading-analytics">
+      <div class="section-head">
+        <div>
+          <span class="label-mono label-ascii">02 / CAPACITY MODELING & BENCHMARKING</span>
+          <h2 class="section-title" id="heading-analytics">產能節拍動態試算與<strong>投資規模對標分析</strong></h2>
+        </div>
+      </div>
+
+      <div class="analytics-grid">
+        <!-- Left: Capacity & Line Speed Simulator -->
+        <div class="panel card-wrapper">
+          <div>
+            <span class="label-mono label-ascii">INTERACTIVE SIMULATOR</span>
+            <h3 class="subhead">產線速度與充填機選型試算器</h3>
+            <p class="helper-text">依據會議換算邏輯（年產量 ÷ [52週 × 週產天數 × 日實跑時數]）即時計算實際節拍並匹配台灣設備規格。</p>
+          </div>
+
+          <div>
+            <span class="field-label" style="display:block; margin-bottom: var(--space-xs);">快速載入會議情境預設</span>
+            <div class="preset-row">
+              <button type="button" class="preset-btn is-active" data-preset="goat-y1" onclick="applySimPreset('goat-y1')">明年羊奶 B2B (30萬瓶)</button>
+              <button type="button" class="preset-btn" data-preset="goat-y3" onclick="applySimPreset('goat-y3')">成長 3 倍情境 (90萬瓶)</button>
+              <button type="button" class="preset-btn" data-preset="cvs-200" onclick="applySimPreset('cvs-200')">超商 200ml 入門 (180萬瓶)</button>
+              <button type="button" class="preset-btn" data-preset="tetra-5y" onclick="applySimPreset('tetra-5y')">五年利樂包 (1,600萬瓶)</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sim-volume-num">年目標產量（萬瓶 / 年）</label>
+            <div class="slider-pair">
+              <input type="range" id="sim-volume-slider" class="range-input" min="10" max="1800" step="10" value="30" oninput="syncVolumeFromSlider(this.value)">
+              <input type="number" id="sim-volume-num" class="field-input" min="10" max="2000" step="10" value="30" oninput="syncVolumeFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sim-days-num">每週該產線排程天數（天 / 週，共 52 週）</label>
+            <div class="slider-pair">
+              <input type="range" id="sim-days-slider" class="range-input" min="1" max="5" step="1" value="2" oninput="syncDaysFromSlider(this.value)">
+              <input type="number" id="sim-days-num" class="field-input" min="1" max="7" step="1" value="2" oninput="syncDaysFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sim-hours-num">每日有效運轉時數（扣除 2 小時清潔換線）</label>
+            <div class="slider-pair">
+              <input type="range" id="sim-hours-slider" class="range-input" min="4" max="16" step="1" value="6" oninput="syncHoursFromSlider(this.value)">
+              <input type="number" id="sim-hours-num" class="field-input" min="2" max="24" step="1" value="6" oninput="syncHoursFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sim-bottle-size">目標包裝規格（ml / 瓶）</label>
+            <select id="sim-bottle-size" class="field-select" onchange="updateSimulator()">
+              <option value="200">200 ml（超商通路 / 利樂包規格）</option>
+              <option value="900">900 ml（現行圓形 5 號 PP 瓶 / 羊奶營業用）</option>
+              <option value="1000" selected>1,000 ml（B2B 咖啡廳 / 營業用羊奶主力）</option>
+            </select>
+          </div>
+
+          <div class="sim-outputs">
+            <div class="sim-metric">
+              <div class="label-mono">全年有效運轉工時</div>
+              <div class="sim-metric-val" id="out-annual-hours">624 小時</div>
+            </div>
+            <div class="sim-metric">
+              <div class="label-mono">需求小時產能</div>
+              <div class="sim-metric-val" id="out-bph">481 瓶/時</div>
+            </div>
+            <div class="sim-metric is-primary">
+              <div class="label-mono">需求分鐘節拍 (BPM)</div>
+              <div class="sim-metric-val" id="out-bpm">8.0 瓶/分</div>
+            </div>
+            <div class="sim-metric">
+              <div class="label-mono">單小時液體處理量</div>
+              <div class="sim-metric-val" id="out-tph">0.48 噸/時</div>
+            </div>
+          </div>
+
+          <div class="panel-nested" id="sim-recommendation">
+            <div class="label-mono" style="margin-bottom: var(--space-xs);">設備選型與採購建議</div>
+            <p class="ws-field-body" id="out-rec-text"></p>
+          </div>
+        </div>
+
+        <!-- Right: Chart.js Visualization -->
+        <div class="panel">
+          <div class="chart-header">
+            <div>
+              <span class="label-mono label-ascii">BENCHMARK VISUALIZATION</span>
+              <h3 class="subhead" id="chart-title">各階段產線規模、速度與投資門檻比較</h3>
+              <p class="label-mono" id="chart-unit">單位：預估設備投資下限–上限（百萬台幣）與對應產速（BPM）</p>
+            </div>
+            <div class="preset-row" role="group" aria-label="圖表切換">
+              <button type="button" class="preset-btn is-active" data-chart-mode="capex" onclick="switchChartMode('capex')">投資門檻與產速</button>
+              <button type="button" class="preset-btn" data-chart-mode="shelflife" onclick="switchChartMode('shelflife')">殺菌工法與效期天數</button>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="benchmarkChart" aria-label="乳品產線投資與效期對標圖表"></canvas>
+          </div>
+          <p class="helper-text" id="chart-footnote">
+            註：利樂包無菌線（180萬、600萬、1,800萬瓶之 1億 / 1.5–2億 / 3億+ 估算）源自交流會中客戶以 AI 試算並經顧問確認不含無塵廠房與周邊之量級；常規 30–50 BPM 直線式與 200L 二重釜單價待顧問向協力充填廠詢價後補齊。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EQUIPMENT SHARING & COMPATIBILITY MATRIX TABLE -->
+    <section class="section-block" aria-labelledby="heading-matrix">
+      <div class="section-head">
+        <div>
+          <span class="label-mono label-ascii">03 / EQUIPMENT COMPATIBILITY & PROCESS AUDIT</span>
+          <h2 class="section-title" id="heading-matrix">跨產品設備共用性與<strong>製程差異評估矩陣</strong></h2>
+        </div>
+        <span class="label-mono">比對標的：羊奶還原奶（液態冷充） vs. 白木耳飲（含 2–3cm 固形物熱充）</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="carbon-table" id="compat-table">
+          <thead>
+            <tr>
+              <th class="sortable-th" onclick="sortCompatTable('stage')">製程站別 / 核心設備 ↕</th>
+              <th>羊奶還原奶製程需求</th>
+              <th>白木耳飲製程需求</th>
+              <th class="sortable-th" onclick="sortCompatTable('verdict')">共用性判定 ↕</th>
+              <th>工程困難點與顧問補充建議</th>
+            </tr>
+          </thead>
+          <tbody id="compat-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. INTERACTIVE ACTION & TODO TRACKER -->
+    <section class="section-block" aria-labelledby="heading-todos">
+      <div class="section-head">
+        <div>
+          <span class="label-mono label-ascii">04 / ACTION TRACKER & FOLLOW-UPS</span>
+          <h2 class="section-title" id="heading-todos">待辦追蹤清單與<strong>後續執行控管</strong></h2>
+        </div>
+        <div class="controls-row">
+          <div class="field-group is-narrow">
+            <label class="field-label" for="todo-filter-status">狀態篩選</label>
+            <select id="todo-filter-status" class="field-select" onchange="renderTodos()">
+              <option value="all">全部狀態</option>
+              <option value="pending">待處理</option>
+              <option value="done">已完成</option>
+            </select>
+          </div>
+          <div class="field-group is-narrow">
+            <label class="field-label" for="todo-filter-owner">執行人員</label>
+            <select id="todo-filter-owner" class="field-select" onchange="renderTodos()">
+              <option value="all">全部人員</option>
+              <option value="阿琪">阿琪</option>
+              <option value="顧問團隊">顧問團隊</option>
+              <option value="莉莉">莉莉</option>
+              <option value="老闆">老闆 / 廠方研發</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="todo-layout">
+        <!-- Todo List -->
+        <div id="todo-list-container" style="border-top: var(--rule);"></div>
+
+        <!-- Add New Todo Form -->
+        <form class="todo-form" onsubmit="handleAddTodo(event)" novalidate>
+          <div>
+            <span class="label-mono label-ascii">ADD ACTION ITEM</span>
+            <h3 class="subhead">新增專案待辦事項</h3>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="new-todo-title">預計執行事項（必填）</label>
+            <input type="text" id="new-todo-title" class="field-input" placeholder="例如：索取 30–50 BPM Piston 充填機報價">
+            <span class="field-error-msg" id="new-todo-error"></span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="new-todo-ws">關聯重點項目</label>
+            <select id="new-todo-ws" class="field-select">
+              <option value="羊奶還原奶產線">羊奶還原奶產線建置</option>
+              <option value="白木耳自動化與效期">白木耳自動化與效期延長</option>
+              <option value="設備共用性評估">設備共用性評估</option>
+              <option value="五年利樂包前瞻">五年利樂包無菌前瞻評估</option>
+            </select>
+          </div>
+
+          <div class="controls-row">
+            <div class="field-group is-narrow">
+              <label class="field-label" for="new-todo-owner">執行人員</label>
+              <select id="new-todo-owner" class="field-select">
+                <option value="阿琪">阿琪</option>
+                <option value="顧問團隊">顧問團隊</option>
+                <option value="莉莉">莉莉</option>
+                <option value="老闆">老闆 / 廠方研發</option>
+              </select>
+            </div>
+            <div class="field-group is-narrow">
+              <label class="field-label" for="new-todo-date">計畫日期</label>
+              <input type="date" id="new-todo-date" class="field-input" value="2026-12-15">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="new-todo-priority">優先等級</label>
+            <select id="new-todo-priority" class="field-select">
+              <option value="high">高優先（立即推進）</option>
+              <option value="medium" selected>中優先（評估驗證）</option>
+              <option value="low">低優先（長期前瞻）</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            <i data-lucide="plus" aria-hidden="true"></i>
+            <span>加入待辦清單</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>資料來源彙整：瑞光路 208 號乳品殺菌與包裝技術交流會議逐字紀錄（瑞光路208號 2.m4a、3.m4a）。</span>
+      <span class="label-mono">本儀表板支援離線暫存：追蹤勾選與自訂待辦可透過 notebookAppApi 跨階段保留</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. GROUNDED SOURCE DATA (100% traceable to 瑞光路208號 2.m4a & 3.m4a)
+    // =========================================================================
+    const WORKSTREAMS = [
+      {
+        id: `goat-milk`,
+        tag: `短期核心｜明年導入`,
+        tagType: `primary`,
+        title: `羊奶還原奶產線建置（B2B 營業用 900ml / 1000ml）`,
+        summary: `協助客戶以羊奶粉進行溶粉調配還原，切入咖啡廳等 B2B 營業用市場，推出 900ml 或 1,000ml 冷藏（或進階 ESL）液態羊奶，並同步評估藉此案將現有 900ml 人工充填升級為自動化產線。`,
+        actions: [
+          `請阿琪整理現行 900ml 製程方塊流程圖（Block Flow）與實際日/週產能回傳顧問`,
+          `配置「高速溶解機」處理羊奶粉與糖還原，銜接「200L 二重釜」（熱水間接升溫防焦底）與板片冷卻降溫至 4°C（最高 10°C）`,
+          `向協力廠商詢價 30–50 BPM 台灣常規「直線式冷充填機」（不經星型輪，瓶身形狀具彈性）`,
+          `規劃獨立充填隔間，加裝精密過濾（HEPA / Class 100 概念）維持正壓與空調溫控以抑制落菌`,
+          `進行小鍋試煮模擬試驗，確認羊奶粉緩慢升溫後的蛋白質穩定度與風味變化`
+        ],
+        targetDate: `2026 Q4 場勘試煮 → 2027 正式導入（目標年產 30 萬瓶；後年目標擴充 2–3 倍）`,
+        owners: `阿琪（需求彙整與內部確認）、莉莉（窗口協作）、顧問團隊（前段規劃與協力充填廠詢價）、現場研發（小鍋試煮）`,
+        challenges: `明年預估年產 30 萬瓶（每週 2 天 × 日實跑 6 小時 = 624 小時/年），換算僅 481 瓶/時（約 8.3 瓶/分），速度極慢，直接購置高規自動化產線投資回收壓力大；且 4°C 充填需 0–2°C 滷水冰水機（10°C 充填可用 2–4°C 冰水），另乳品含蛋白質在二重釜加熱時易發生「焦底（燒焦結垢）」與水分蒸發減量（如投入 5kg 煮剩 4.8kg）。`,
+        notes: `冷藏效期可達 14 天，若導入 ESL（延長貨架期）潔淨充填可拉長至 21 天；多數大廠對外標示 2 週係為壓低客訴風險。若未來轉做「調味保久羊奶」（如巧克力），可採 80°C+ 充入玻璃瓶或 PP 瓶後進殺菌釜後殺（對標嘉南羊乳、高屏羊奶、國農模式，效期可達 8–12 個月或 1 年以上）。中和廠現況為人工裝籃冷藏，暫不需高價自動裝箱機。`
+      },
+      {
+        id: `tremella`,
+        tag: `品牌主力｜通路擴張`,
+        tagType: `warning`,
+        title: `白木耳飲產線自動化與效期延長（900ml 升級 & 200ml 超商新品）`,
+        summary: `現有明星產品「白木耳飲」維持手工切 2–3cm 固形物與 18 道慢熬 4 小時特色（主要供應棉花田等有機與高單價通路）；同步規劃 200ml 平價新品（30–40 元或 50–60 元級距）以進軍萊爾富、全家等便利商店通路。`,
+        actions: [
+          `評估以「200L 二重釜（搭配可調溫、定時、調速馬達）」取代現有 20kg 一鍋一鍋人工攪拌熬煮，放大為單批 1–2 噸產能`,
+          `確認白木耳 2–3cm 固形物比例與黏度，請協力廠確認 Piston（活塞式）充填頭是否可順暢抽吸不卡料`,
+          `針對熱充填改善後段滅菌流程：充填鎖蓋後新增「倒瓶／躺平 30 秒」利用料溫殺菌瓶蓋，再進噴淋冷卻或水浴槽降溫至 30–45°C 以下`,
+          `區分雙軌產品線：現有高價手工線主打新鮮與潔淨充填微調延長效期；200ml 超商新品線則評估洽詢食科所進行中心穿透與殺菌釜「後殺」測試`,
+          `評估輔助抑菌手段：無菌水／氣吹／UV 燈照瓶蓋（對標統一、光泉）、或探討極微量調酸與回溫機方案`
+        ],
+        targetDate: `2026-12 現場訪廠評估製程動線 → 2027 Q1–Q2 通路打樣與設備選型定案`,
+        owners: `老闆（決策通路區隔與投資上限）、阿琪（對接全家/萊爾富規格）、現場熬煮媽媽團隊、顧問團隊（二重釜與 Piston 充填規劃）`,
+        challenges: `競品「歐卡桑」（委由台南一拳代工）在全聯標示效期達 3 個月，迫使我方思考拉長效期至 1–2 個月以上；然而商業無菌後殺要求中心穿透達 121°C 以上，將直接導致白木耳過熟軟爛、失去脆彈口感與顏色發黃暗沉（得與失的取捨）。另白木耳瓶身為老闆自開「圓形 5 號 PP 瓶」（改善早期公版矩形瓶易割嘴問題），標籤為裁型自黏貼紙，換線需兼顧瓶型相容。`,
+        notes: `顧問分享「雪坊優格（中和、1L 賣 700 多元）」與「皇家可口（楊梅龜山冰棒 25 元）」對比案例：高單價養生飲品核心優勢在於手工質感與滿料體驗，不應盲目與買一送一超商飲品拼純速度；超商 30–40 元新品則可接受細碎切丁調整配方以符合大通路成本與長效期要求。`
+      },
+      {
+        id: `sharing`,
+        tag: `架構決策｜投資控管`,
+        tagType: `positive`,
+        title: `跨產品設備共用性評估（羊奶液態 vs. 白木耳含顆粒）`,
+        summary: `在「以羊奶新業務為核心購買設備、同時能共用協助白木耳升速」的前提下，逐站拆解前段溶解、殺菌加熱、冷卻、充填與後段貼標包裝之共用可行性，避免買錯設備造成卡料或交叉污染。`,
+        actions: [
+          `採行「前段共用、充填分離」標準架構：共設高攪溶解機與 200L 二重釜（未來產量放大再增設第二台二重釜分開熬煮）`,
+          `明確排除「板式殺菌機」共用方案：板片如洗衣板波浪狀，白木耳 2–3cm 顆粒必會塞死板片；小量共用採二重釜，未來大量純液態羊奶再專配板式加熱器`,
+          `向充填協力廠確認冷/熱充填共用與單換充填頭的經濟性（顧問初步建議分開兩台獨立充填機）`,
+          `保留現有「自黏式貼標機」與「人工裝籃」後段流程，降低初期一次性資本支出`
+        ],
+        targetDate: `2026-12-11 中和廠實地會勘後確認空間配置與分線設計圖`,
+        owners: `顧問團隊（製程相容性與廠房動線規劃）、阿琪（盤點中和現有空間與電力蒸汽/熱水條件）`,
+        challenges: `兩者物性與溫層完全衝突：羊奶屬低黏度液態且必須 4–10°C 低溫充填並嚴控空間落菌；白木耳含黏稠多醣與 2–3cm 大顆粒必須靠 Piston 活塞高溫熱充填。若強行共用同一台充填機，頻繁拆卸 Piston 頭與液態充填頭極不經濟，且大幅增加接觸面污染與過敏原/微生物風險。`,
+        notes: `設備投資金額若與初期產能脫鉤將成沉重負債（客戶曾有「蓋廠原估 500 萬最後花到 1,000 萬」的痛點經驗），故顧問強調先以最低門檻的模組化核心（溶粉＋二重釜＋獨立對應充填機）站穩市場，賺錢後再擴充第二台二重釜或升級機械手裝籃。`
+      },
+      {
+        id: `tetrapak`,
+        tag: `長期前瞻｜5年藍圖`,
+        tagType: `neutral`,
+        title: `五年期利樂包（Tetra Pak）無菌充填設廠前瞻評估`,
+        summary: `回應老闆交辦的五年長期設廠任務：評估年產 1,500 萬至 1,600 萬瓶（或 200ml 級距 180 萬／660 萬／1,600 萬瓶）之常溫保久乳利樂包無菌充填線所需之設備架構、場地條件與資本預算合理性。`,
+        actions: [
+          `向老闆簡報 1,500–1,600 萬瓶/年換算約需 427–450 瓶/分（或 20,000+ BPH）工業級無菌產線之實務規模`,
+          `區分國內兩大無菌鋁箔包體系差異：利樂（Tetra Pak）通常包含前段殺菌＋無菌充填＋後段膜包機/裝箱機整套規劃；SIG 則以充填包裝為主，前製程（羊奶粉還原調配與補重）可搭配顧問公司建置`,
+          `確認保久乳法規對「不透光包材」與阻光/穿透要求之替代選項：除利樂磚外，亦可評估「全套標阻光玻璃瓶」（如高健幫摩斯代工豆漿）或「PP 瓶後殺」以降低初期建置門檻`,
+          `盤點五年後設廠之土地與無塵室（包材管理、無菌人員管理）準備期程`
+        ],
+        targetDate: `2027 Q1 提交五年藍圖評估報告 → 2031（五年期）長期設廠目標`,
+        owners: `老闆（長期戰略與資本拍板）、阿琪（彙整 AI 預估與實務比對報告）、顧問團隊（提供前製程系統與大廠對標參考）`,
+        challenges: `資本門檻與包材綁定極為嚴峻：客戶以 AI 試算不含廠房設備投資（180 萬瓶約 1 億、600 萬瓶約 1.5–2 億、1,800 萬瓶超過 3 億）經顧問確認量級吻合，因無菌系統須含無塵室、包材滅菌與高階品管；且利樂包單包賣價低（常需 4 瓶/6 瓶膜包、4 組 24 瓶裝箱如愛之味模式走量），國內僅統一、光泉、味全等大廠運作，與我方現行高毛利手工品牌定位截然不同。`,
+        notes: `常溫儲運優勢極大（效期 11–12 個月，完全無冷藏貨架壓力），但對標志同/秀康普茶 500cc 每小時 18 噸（450 BPM）的外銷廠規模，需有明確的 B2B 大客戶或外銷訂單支撐方具備設廠經濟效益。另外保久乳於 300ml 以上與以下有不同法規規範需一併追蹤。`
+      }
+    ];
+
+    const COMPATIBILITY_ROWS = [
+      {
+        stage: `01. 粉體溶解與調配（高速溶解機）`,
+        goat: `必須使用。用於羊奶粉快速還原溶解與配糖調配。`,
+        tremella: `無糖版本免用；有糖版本可先於高攪溶解糖水再打入二重釜。`,
+        verdict: `可共用`,
+        verdictTag: `tag-positive`,
+        detail: `投資門檻合理，可取代人工拆 20kg 小袋糖慢熬，大幅節省前段備料工時；白木耳若怕洗太多設備亦可直接於二重釜投糖。`
+      },
+      {
+        stage: `02. 熬煮與殺菌（200L 二重釜 vs. 板式）`,
+        goat: `小量可用二重釜（熱水間接升溫）；大量建議改板式殺菌機。`,
+        tremella: `必用二重釜或管式殺菌；含 2–3cm 顆粒絕對不能進板式殺菌機。`,
+        verdict: `前段小量可共用`,
+        verdictTag: `tag-warning`,
+        detail: `板式流道似洗衣板會被木耳塞死；共用二重釜須控溫（熱水取代直通蒸汽）減少焦底，且羊奶會有蒸發濃縮減量問題（5kg 剩約 4.8kg）。`
+      },
+      {
+        stage: `03. 降溫冷卻（板片冷卻＋冰/滷水機）`,
+        goat: `必備。殺菌後須迅速降至 4°C（最寬 10°C）再充填；4°C 需 0–2°C 滷水機。`,
+        tremella: `現行採高溫熱充填，不需前段冷卻，充填完直接進水浴槽降溫。`,
+        verdict: `羊奶專用`,
+        verdictTag: `tag-neutral`,
+        detail: `法規與大廠標準皆建議 4°C 充填；若廠房初期預算有限做 10°C 充填，冰水機可用 2–4°C 常規冰水而無需滷水系統。`
+      },
+      {
+        stage: `04. 主充填機（冷液充填 vs. Piston 熱充）`,
+        goat: `純液態低溫充填（4–10°C），強烈建議獨立正壓 HEPA 潔淨充填間與空調。`,
+        tremella: `含 2–3cm 固形物且高黏度，須用 Piston（活塞抽吸）充填頭做熱充。`,
+        verdict: `建議分開兩台`,
+        verdictTag: `tag-error`,
+        detail: `溫層（冷 vs 熱）與物性（純液 vs 大顆粒）差異極大；頻繁換頭拆洗不經濟且增接觸面污染風險。兩線皆建議 30–50 BPM 直線式以維持換瓶彈性。`
+      },
+      {
+        stage: `05. 瓶蓋滅菌與冷卻（UV / 倒瓶 30 秒 / 後殺）`,
+        goat: `瓶蓋可用 UV 照射（大廠做法）；若做保久羊奶則需 80°C+ 充瓶進殺菌釜後殺。`,
+        tremella: `建議熱充後新增「躺平／倒瓶 30 秒」殺菌瓶蓋＋噴淋冷卻至 30–45°C 以下。`,
+        verdict: `依產品路線選配`,
+        verdictTag: `tag-warning`,
+        detail: `若白木耳欲進超商拉長至 1–3 個月，採 121°C 中心穿透後殺將使木耳軟爛變黃；替代方案為潔淨室 Class 100 充填＋洗瓶（氣吹/無菌水/氯水）＋調酸評估。`
+      },
+      {
+        stage: `06. 後段貼標與裝籃（自黏貼標機 / 籃裝）`,
+        goat: `買現成公版瓶即可，可沿用廠內現有自黏貼標機與人工裝籃冷藏。`,
+        tremella: `自開圓形 5 號 PP 瓶（防舊矩形瓶割嘴），使用裁型自黏貼紙後人工裝籃。`,
+        verdict: `完全可共用`,
+        verdictTag: `tag-positive`,
+        detail: `目前產速未超過 50 BPM 時人工裝籃最划算；未來量體放大後，再於後端加裝機械手抓瓶入籃即可。`
+      }
+    ];
+
+    const DEFAULT_TODOS = [
+      {
+        id: `t-1`,
+        title: `建立專案 LINE 群組，納入阿琪、莉莉（阿○）與顧問團隊對齊溝通窗口`,
+        workstream: `羊奶還原奶產線`,
+        owner: `阿琪`,
+        date: `2026-12-01`,
+        priority: `high`,
+        done: false
+      },
+      {
+        id: `t-2`,
+        title: `整理現有製程方塊流程圖（Block Flow）、實際日/週產量與共用需求文字檔回傳顧問`,
+        workstream: `設備共用性評估`,
+        owner: `阿琪`,
+        date: `2026-12-05`,
+        priority: `high`,
+        done: false
+      },
+      {
+        id: `t-3`,
+        title: `安排顧問團隊親赴中和工廠（Costco 對面區域）場勘現有 20kg 鍋具與水浴槽動線`,
+        workstream: `設備共用性評估`,
+        owner: `顧問團隊`,
+        date: `2026-12-11`,
+        priority: `high`,
+        done: false
+      },
+      {
+        id: `t-4`,
+        title: `以現有小鍋進行羊奶粉還原試煮（模擬二重釜緩慢熱水升溫），測試焦底與風味變化`,
+        workstream: `羊奶還原奶產線`,
+        owner: `老闆`,
+        date: `2026-12-18`,
+        priority: `medium`,
+        done: false
+      },
+      {
+        id: `t-5`,
+        title: `量測白木耳 2–3cm 固形物比例與黏度，向協力充填廠詢價 30–50 BPM 直線式充填機（含 Piston 頭與冷充規格）`,
+        workstream: `白木耳自動化與效期`,
+        owner: `顧問團隊`,
+        date: `2026-12-26`,
+        priority: `high`,
+        done: false
+      },
+      {
+        id: `t-6`,
+        title: `確定全家／萊爾富 200ml 新品定位：比較「潔淨冷充保口感」vs「121°C 後殺長效期」，必要時送食科所測中心穿透`,
+        workstream: `白木耳自動化與效期`,
+        owner: `老闆`,
+        date: `2027-01-15`,
+        priority: `medium`,
+        done: false
+      },
+      {
+        id: `t-7`,
+        title: `核對保久乳「不透光包材」與 300ml 上下法規規範（比較套標玻璃瓶、PP 瓶後殺與利樂包方案）`,
+        workstream: `羊奶還原奶產線`,
+        owner: `莉莉`,
+        date: `2027-01-30`,
+        priority: `medium`,
+        done: false
+      },
+      {
+        id: `t-8`,
+        title: `完成五年期利樂包（1,500–1,600 萬瓶/年、3 億+ 不含廠房）場地與資本預算初估簡報呈報老闆`,
+        workstream: `五年利樂包前瞻`,
+        owner: `阿琪`,
+        date: `2027-02-28`,
+        priority: `low`,
+        done: false
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & PERSISTENCE
+    // =========================================================================
+    let appState = {
+      activeTab: `all`,
+      chartMode: `capex`,
+      sim: { volume: 30, days: 2, hours: 6, bottleSize: 1000, preset: `goat-y1` },
+      todos: JSON.parse(JSON.stringify(DEFAULT_TODOS))
+    };
+
+    let compatSort = { key: null, asc: true };
+    let benchmarkChartInstance = null;
+
+    function cloneDefaults() {
+      return JSON.parse(JSON.stringify(DEFAULT_TODOS));
+    }
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function persistState(labelText) {
+      const indicator = document.getElementById(`save-indicator`);
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+          if (indicator) indicator.textContent = labelText || `已儲存變更 (${new Date().toLocaleTimeString(`zh-TW`, { hour12: false })})`;
+        } else {
+          if (indicator) indicator.textContent = labelText || `本地模式（預覽狀態）`;
+        }
+      } catch (err) {
+        if (indicator) indicator.textContent = `儲存受限：請確認環境連線`;
+      }
+    }
+
+    // =========================================================================
+    // 3. WORKSTREAMS RENDER & FILTERING
+    // =========================================================================
+    function setWorkstreamTab(tabId) {
+      appState.activeTab = tabId;
+      document.querySelectorAll(`[data-ws-tab]`).forEach((btn) => {
+        btn.classList.toggle(`is-active`, btn.dataset.wsTab === tabId);
+      });
+      renderWorkstreams();
+      persistState();
+    }
+
+    function handleWorkstreamFilter() {
+      renderWorkstreams();
+    }
+
+    function renderWorkstreams() {
+      const container = document.getElementById(`workstream-container`);
+      if (!container) return;
+
+      const searchEl = document.getElementById(`ws-search`);
+      const ownerEl = document.getElementById(`ws-owner-filter`);
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const ownerFilter = ownerEl ? ownerEl.value : `all`;
+
+      const filtered = WORKSTREAMS.filter((ws) => {
+        if (appState.activeTab !== `all` && ws.id !== appState.activeTab) return false;
+        if (ownerFilter !== `all` && !ws.owners.includes(ownerFilter)) return false;
+        if (query) {
+          const blob = [ws.title, ws.summary, ws.targetDate, ws.owners, ws.challenges, ws.notes, ...ws.actions].join(` `).toLowerCase();
+          if (!blob.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3 class="subhead">找不到符合篩選條件的技術項目</h3>
+            <p class="helper-text">目前關鍵字「${escapeHtml(query)}」或篩選人員沒有對應紀錄，請清除條件後重新檢視四大工作流。</p>
+            <button type="button" class="btn btn-secondary" onclick="clearWorkstreamFilters()">重設篩選條件</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((ws) => {
+        let tagClass = `tag`;
+        if (ws.tagType === `warning`) tagClass = `tag tag-warning`;
+        else if (ws.tagType === `positive`) tagClass = `tag tag-positive`;
+        else if (ws.tagType === `neutral`) tagClass = `tag tag-neutral`;
+
+        const actionItemsHtml = ws.actions.map((act) => `<li>${escapeHtml(act)}</li>`).join(``);
+
+        return `
+          <article class="ws-card card-wrapper ${appState.activeTab === ws.id ? `is-highlighted` : ``}">
+            <div class="ws-card-header">
+              <div>
+                <div class="ws-field-title" style="margin-bottom: var(--space-xs);">重點項目</div>
+                <h3 class="subhead">${escapeHtml(ws.title)}</h3>
+              </div>
+              <span class="${tagClass}">${escapeHtml(ws.tag)}</span>
+            </div>
+
+            <div class="ws-meta-grid">
+              <div class="ws-field">
+                <span class="ws-field-title">計畫日期</span>
+                <p class="ws-field-body">${escapeHtml(ws.targetDate)}</p>
+              </div>
+              <div class="ws-field">
+                <span class="ws-field-title">執行人員</span>
+                <p class="ws-field-body">${escapeHtml(ws.owners)}</p>
+              </div>
+            </div>
+
+            <div class="ws-field">
+              <span class="ws-field-title">詳細說明</span>
+              <p class="ws-field-body">${escapeHtml(ws.summary)}</p>
+            </div>
+
+            <div class="ws-field">
+              <span class="ws-field-title">預計執行事項</span>
+              <ul class="ws-action-list">${actionItemsHtml}</ul>
+            </div>
+
+            <div class="ws-callout">
+              <div class="ws-field-title" style="color: var(--warning); margin-bottom: var(--space-xs);">困難點與風險評估</div>
+              <p class="ws-field-body">${escapeHtml(ws.challenges)}</p>
+            </div>
+
+            <div class="ws-callout is-note">
+              <div class="ws-field-title" style="color: var(--primary-text-safe); margin-bottom: var(--space-xs);">補充說明與業界對標</div>
+              <p class="ws-field-body">${escapeHtml(ws.notes)}</p>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function clearWorkstreamFilters() {
+      const searchEl = document.getElementById(`ws-search`);
+      const ownerEl = document.getElementById(`ws-owner-filter`);
+      if (searchEl) searchEl.value = ``;
+      if (ownerEl) ownerEl.value = `all`;
+      setWorkstreamTab(`all`);
+    }
+
+    // =========================================================================
+    // 4. INTERACTIVE CAPACITY SIMULATOR (Dedicated dual-input handlers)
+    // =========================================================================
+    function syncVolumeFromSlider(val) {
+      const numEl = document.getElementById(`sim-volume-num`);
+      if (numEl) numEl.value = val;
+      appState.sim.volume = clampNum(val, 10, 2000, 30);
+      appState.sim.preset = `custom`;
+      updatePresetHighlight();
+      updateSimulator();
+    }
+    function syncVolumeFromNumber(val) {
+      const parsed = clampNum(val, 10, 2000, 30);
+      const sliderEl = document.getElementById(`sim-volume-slider`);
+      if (sliderEl) sliderEl.value = Math.min(parsed, 1800);
+      appState.sim.volume = parsed;
+      appState.sim.preset = `custom`;
+      updatePresetHighlight();
+      updateSimulator();
+    }
+
+    function syncDaysFromSlider(val) {
+      const numEl = document.getElementById(`sim-days-num`);
+      if (numEl) numEl.value = val;
+      appState.sim.days = clampNum(val, 1, 7, 2);
+      appState.sim.preset = `custom`;
+      updatePresetHighlight();
+      updateSimulator();
+    }
+    function syncDaysFromNumber(val) {
+      const parsed = clampNum(val, 1, 7, 2);
+      const sliderEl = document.getElementById(`sim-days-slider`);
+      if (sliderEl) sliderEl.value = Math.min(parsed, 5);
+      appState.sim.days = parsed;
+      appState.sim.preset = `custom`;
+      updatePresetHighlight();
+      updateSimulator();
+    }
+
+    function syncHoursFromSlider(val) {
+      const numEl = document.getElementById(`sim-hours-num`);
+      if (numEl) numEl.value = val;
+      appState.sim.hours = clampNum(val, 2, 24, 6);
+      appState.sim.preset = `custom`;
+      updatePresetHighlight();
+      updateSimulator();
+    }
+    function syncHoursFromNumber(val) {
+      const parsed = clampNum(val, 2, 24, 6);
+      const sliderEl = document.getElementById(`sim-hours-slider`);
+      if (sliderEl) sliderEl.value = Math.min(parsed, 16);
+      appState.sim.hours = parsed;
+      appState.sim.preset = `custom`;
+      updatePresetHighlight();
+      updateSimulator();
+    }
+
+    function applySimPreset(presetKey) {
+      const presets = {
+        'goat-y1': { volume: 30, days: 2, hours: 6, bottleSize: 1000 },
+        'goat-y3': { volume: 90, days: 2, hours: 6, bottleSize: 1000 },
+        'cvs-200': { volume: 180, days: 3, hours: 8, bottleSize: 200 },
+        'tetra-5y': { volume: 1600, days: 5, hours: 16, bottleSize: 200 }
+      };
+      const cfg = presets[presetKey];
+      if (!cfg) return;
+      appState.sim = { ...cfg, preset: presetKey };
+      applySimValuesToDom();
+      updatePresetHighlight();
+      updateSimulator();
+    }
+
+    function applySimValuesToDom() {
+      const vS = document.getElementById(`sim-volume-slider`);
+      const vN = document.getElementById(`sim-volume-num`);
+      const dS = document.getElementById(`sim-days-slider`);
+      const dN = document.getElementById(`sim-days-num`);
+      const hS = document.getElementById(`sim-hours-slider`);
+      const hN = document.getElementById(`sim-hours-num`);
+      const bEl = document.getElementById(`sim-bottle-size`);
+
+      if (vS) vS.value = Math.min(appState.sim.volume, 1800);
+      if (vN) vN.value = appState.sim.volume;
+      if (dS) dS.value = Math.min(appState.sim.days, 5);
+      if (dN) dN.value = appState.sim.days;
+      if (hS) hS.value = Math.min(appState.sim.hours, 16);
+      if (hN) hN.value = appState.sim.hours;
+      if (bEl) bEl.value = String(appState.sim.bottleSize);
+    }
+
+    function updatePresetHighlight() {
+      document.querySelectorAll(`[data-preset]`).forEach((btn) => {
+        btn.classList.toggle(`is-active`, btn.dataset.preset === appState.sim.preset);
+      });
+    }
+
+    function updateSimulator() {
+      const bEl = document.getElementById(`sim-bottle-size`);
+      if (bEl) appState.sim.bottleSize = parseInt(bEl.value, 10) || 1000;
+
+      const totalBottles = appState.sim.volume * 10000;
+      const annualHours = 52 * appState.sim.days * appState.sim.hours;
+      const bph = annualHours > 0 ? totalBottles / annualHours : 0;
+      const bpm = bph / 60;
+      const tph = (bph * appState.sim.bottleSize) / 1000000;
+
+      const outHours = document.getElementById(`out-annual-hours`);
+      const outBph = document.getElementById(`out-bph`);
+      const outBpm = document.getElementById(`out-bpm`);
+      const outTph = document.getElementById(`out-tph`);
+      const outRec = document.getElementById(`out-rec-text`);
+
+      if (outHours) outHours.textContent = `${annualHours.toLocaleString(`zh-TW`)} 小時`;
+      if (outBph) outBph.textContent = `${Math.round(bph).toLocaleString(`zh-TW`)} 瓶/時`;
+      if (outBpm) outBpm.textContent = `${bpm.toFixed(1)} 瓶/分`;
+      if (outTph) outTph.textContent = `${tph.toFixed(2)} 噸/時`;
+
+      if (outRec) {
+        if (bpm < 12) {
+          outRec.innerHTML = `<strong>實務判斷（超低速區間 ${bpm.toFixed(1)} BPM）：</strong>實際需求低於 10 瓶/分，若不考慮成長可維持人工；但為因應成長 2–3 倍並替白木耳自動化鋪路，顧問建議採購台灣常規 <strong>30–50 BPM 直線式充填機</strong>＋<strong>200L 二重釜</strong>，不需經過星型輪、成本低且換瓶形狀彈性極高。`;
+        } else if (bpm < 80) {
+          outRec.innerHTML = `<strong>實務判斷（中小量自動化 ${bpm.toFixed(1)} BPM）：</strong>進入 <strong>30–80 BPM 直線式充填機</strong>標準甜蜜點。前段配置「高速溶解機＋200L 二重釜」；若專跑液態羊奶可評估板式殺菌機＋4°C 冷水（滷水）系統，後端人工裝籃仍具經濟性。`;
+        } else if (bpm < 250) {
+          outRec.innerHTML = `<strong>實務判斷（中高速產線 ${bpm.toFixed(1)} BPM）：</strong>直線式機台已不敷使用，須轉向 <strong>Rotary 旋轉式高速充填機</strong>，前段必須導入板式／管式連續殺菌機，且後端建議搭配機械手自動裝籃或膜包機。`;
+        } else {
+          outRec.innerHTML = `<strong>實務判斷（工業無菌級 ${bpm.toFixed(1)} BPM）：</strong>節拍對標五年期利樂包案（427–450 BPM）或外銷級大廠（如 18 噸/時蘆薈汁線）。須採用 <strong>利樂（Tetra Pak）或 SIG 無菌充填＋無塵室管理</strong>，設備投資預估超過 NT$ 3 億（不含廠房），應確保大型通路或 B2B 契約支撐。`;
+        }
+      }
+
+      persistState();
+    }
+
+    // =========================================================================
+    // 5. CHART.JS BENCHMARK VISUALIZATION
+    // =========================================================================
+    function switchChartMode(mode) {
+      appState.chartMode = mode;
+      document.querySelectorAll(`[data-chart-mode]`).forEach((btn) => {
+        btn.classList.toggle(`is-active`, btn.dataset.chartMode === mode);
+      });
+      renderChart();
+      persistState();
+    }
+
+    function renderChart() {
+      const canvas = document.getElementById(`benchmarkChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      if (benchmarkChartInstance) {
+        benchmarkChartInstance.destroy();
+      }
+
+      const data1 = getCssToken(`--data-1`);
+      const data2 = getCssToken(`--data-2`);
+      const data3 = getCssToken(`--data-3`);
+      const dataCtx = getCssToken(`--data-context`);
+      const gridColor = getCssToken(`--outline-variant`);
+      const tickColor = getCssToken(`--on-surface-variant`);
+      const textColor = getCssToken(`--on-surface`);
+      const bgWhite = getCssToken(`--background`);
+
+      const titleEl = document.getElementById(`chart-title`);
+      const unitEl = document.getElementById(`chart-unit`);
+      const footEl = document.getElementById(`chart-footnote`);
+
+      if (appState.chartMode === `capex`) {
+        if (titleEl) titleEl.textContent = `各階段產線規模、目標產速與設備投資門檻`;
+        if (unitEl) unitEl.textContent = `左軸：設備投資預算區間（百萬台幣，不含廠房）｜右軸：線體節拍（BPM）`;
+        if (footEl) footEl.textContent = `註：利樂包階段（180萬瓶約 1億、600–660萬瓶約 1.5–2億、1,600萬瓶約 3億+）來自會議 AI 評估並經顧問實務印證；直線式 30–50 BPM 與二重釜設備單價將於場勘後由顧問向協力廠詢價補齊。`;
+
+        benchmarkChartInstance = new Chart(ctx, {
+          type: `bar`,
+          data: {
+            labels: [
+              `現行手工線 (900ml)`,
+              `建議直線式升級 (30–50 BPM)`,
+              `利樂包 A (180萬瓶/年)`,
+              `利樂包 B (600–660萬瓶/年)`,
+              `五年利樂包 (1,600萬瓶/年)`
+            ],
+            datasets: [
+              {
+                label: `AI 初估投資門檻（百萬台幣）`,
+                data: [0, 0, 100, 175, 300],
+                backgroundColor: [dataCtx, dataCtx, data1, data1, data1],
+                borderWidth: 0,
+                borderRadius: 0,
+                yAxisID: `y`
+              },
+              {
+                label: `產線目標節拍（BPM，瓶/分鐘）`,
+                data: [8.3, 40, 48, 176, 450],
+                type: `line`,
+                borderColor: data2,
+                backgroundColor: data2,
+                borderWidth: 2,
+                pointRadius: 4,
+                tension: 0,
+                yAxisID: `y1`
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: `index`, intersect: false },
+            plugins: {
+              legend: {
+                position: `top`,
+                align: `start`,
+                labels: {
+                  color: textColor,
+                  boxWidth: 12,
+                  boxHeight: 12,
+                  font: { family: `IBM Plex Mono, Noto Sans TC, monospace`, size: 12 }
+                }
+              },
+              tooltip: {
+                backgroundColor: bgWhite,
+                titleColor: textColor,
+                bodyColor: textColor,
+                borderColor: gridColor,
+                borderWidth: 1,
+                cornerRadius: 0,
+                callbacks: {
+                  label: function(context) {
+                    if (context.datasetIndex === 0) {
+                      const idx = context.dataIndex;
+                      if (idx === 0) return ` 投資規模：現行人工產線（無新增設備）`;
+                      if (idx === 1) return ` 投資規模：低門檻客製（待向協力廠正式詢價）`;
+                      if (idx === 3) return ` 投資規模：約 1.5–2.0 億元（不含廠房）`;
+                      if (idx === 4) return ` 投資規模：超過 3.0 億元（不含廠房與無塵室）`;
+                      return ` 投資規模：約 ${context.parsed.y} 百萬元（不含廠房）`;
+                    }
+                    return ` 產線節拍：約 ${context.parsed.y} 瓶/分 (BPM)`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { color: tickColor, font: { family: `IBM Plex Mono, Noto Sans TC, sans-serif`, size: 11 } }
+              },
+              y: {
+                position: `left`,
+                beginAtZero: true,
+                title: { display: true, text: `百萬台幣 (NT$ M)`, color: tickColor, font: { family: `IBM Plex Mono`, size: 11 } },
+                grid: { color: gridColor },
+                ticks: { color: tickColor, font: { family: `IBM Plex Mono`, size: 11 } }
+              },
+              y1: {
+                position: `right`,
+                beginAtZero: true,
+                title: { display: true, text: `節拍 (BPM)`, color: data2, font: { family: `IBM Plex Mono`, size: 11 } },
+                grid: { drawOnChartArea: false },
+                ticks: { color: data2, font: { family: `IBM Plex Mono`, size: 11 } }
+              }
+            }
+          }
+        });
+      } else {
+        if (titleEl) titleEl.textContent = `不同殺菌與充填工法之預期保存期限比較`;
+        if (unitEl) unitEl.textContent = `單位：貨架保存天數（對數尺度參考或標準天數，標註實際儲運條件）`;
+        if (footEl) footEl.textContent = `註：羊奶冷藏雖技術可達 21 天（ESL），大廠常保守標示 14 天以壓低客訴；競品歐卡桑（一拳代工）標示 3 個月（90天）；後殺與無菌常溫可達 8–12 個月（240–365 天）。`;
+
+        benchmarkChartInstance = new Chart(ctx, {
+          type: `bar`,
+          data: {
+            labels: [
+              `常規冷藏羊奶 (4°C)`,
+              `ESL 潔淨冷藏 (4°C)`,
+              `潔淨熱充白木耳 (改善目標)`,
+              `競品歐卡桑全聯款`,
+              `玻璃/PP 後殺保久乳 (常溫)`,
+              `利樂包無菌充填 (常溫)`
+            ],
+            datasets: [
+              {
+                label: `預期最長保存天數（天）`,
+                data: [14, 21, 45, 90, 300, 365],
+                backgroundColor: [data1, data1, data3, dataCtx, data2, data2],
+                borderWidth: 0,
+                borderRadius: 0
+              }
+            ]
+          },
+          options: {
+            indexAxis: `y`,
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: `top`,
+                align: `start`,
+                labels: {
+                  color: textColor,
+                  boxWidth: 12,
+                  boxHeight: 12,
+                  font: { family: `IBM Plex Mono, Noto Sans TC, monospace`, size: 12 }
+                }
+              },
+              tooltip: {
+                backgroundColor: bgWhite,
+                titleColor: textColor,
+                bodyColor: textColor,
+                borderColor: gridColor,
+                borderWidth: 1,
+                cornerRadius: 0,
+                callbacks: {
+                  label: function(context) {
+                    const labelsMap = [
+                      `14 天（4°C 冷藏；商業標示常為 7–14 天）`,
+                      `21 天（4°C ESL 延長效期，大廠實測可達 3 週至 1 個月）`,
+                      `約 30–60 天（需搭氣吹/洗瓶＋倒瓶 30 秒＋UV 蓋＋潔淨隔間）`,
+                      `90 天（標示 3 個月，研判採極度潔淨充填/回溫/調酸或後殺）`,
+                      `240–365 天（8–12 個月，視配方而定；如嘉南/高健摩斯豆漿）`,
+                      `330–365 天（11–12 個月常溫儲運，無冷藏壓力）`
+                    ];
+                    return ` 效期評估：${labelsMap[context.dataIndex] || context.parsed.x + ' 天'}`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                title: { display: true, text: `保存期限（天）`, color: tickColor, font: { family: `IBM Plex Mono`, size: 11 } },
+                grid: { color: gridColor },
+                ticks: { color: tickColor, font: { family: `IBM Plex Mono`, size: 11 } }
+              },
+              y: {
+                grid: { display: false },
+                ticks: { color: textColor, font: { family: `Noto Sans TC, sans-serif`, size: 12 } }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // =========================================================================
+    // 6. COMPATIBILITY MATRIX TABLE
+    // =========================================================================
+    function sortCompatTable(key) {
+      if (compatSort.key === key) {
+        compatSort.asc = !compatSort.asc;
+      } else {
+        compatSort.key = key;
+        compatSort.asc = true;
+      }
+      renderCompatTable();
+    }
+
+    function renderCompatTable() {
+      const tbody = document.getElementById(`compat-tbody`);
+      if (!tbody) return;
+
+      const rows = [...COMPATIBILITY_ROWS];
+      if (compatSort.key) {
+        rows.sort((a, b) => {
+          const valA = a[compatSort.key] || ``;
+          const valB = b[compatSort.key] || ``;
+          return compatSort.asc ? valA.localeCompare(valB, `zh-Hant`) : valB.localeCompare(valA, `zh-Hant`);
+        });
+      }
+
+      tbody.innerHTML = rows.map((r) => `
+        <tr>
+          <td><strong>${escapeHtml(r.stage)}</strong></td>
+          <td>${escapeHtml(r.goat)}</td>
+          <td>${escapeHtml(r.tremella)}</td>
+          <td><span class="tag ${r.verdictTag}">${escapeHtml(r.verdict)}</span></td>
+          <td>${escapeHtml(r.detail)}</td>
+        </tr>
+      `).join(``);
+    }
+
+    // =========================================================================
+    // 7. ACTION / TODO TRACKER (with CRUD + Persistence)
+    // =========================================================================
+    function renderTodos() {
+      const container = document.getElementById(`todo-list-container`);
+      if (!container) return;
+
+      const statusFilter = document.getElementById(`todo-filter-status`)?.value || `all`;
+      const ownerFilter = document.getElementById(`todo-filter-owner`)?.value || `all`;
+
+      const filtered = appState.todos.filter((t) => {
+        if (statusFilter === `pending` && t.done) return false;
+        if (statusFilter === `done` && !t.done) return false;
+        if (ownerFilter !== `all` && t.owner !== ownerFilter) return false;
+        return true;
+      });
+
+      updateTodoKpi();
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3 class="subhead">目前篩選條件下無待辦事項</h3>
+            <p class="helper-text">您可以切換上方狀態或執行人員篩選條件，或透過右側表單新增一筆專案追蹤項目。</p>
+            <button type="button" class="btn btn-secondary" onclick="clearTodoFilters()">顯示全部待辦</button>
+          </div>
+        `;
+        return;
+      }
+
+      const priorityMap = {
+        high: { text: `高優先`, cls: `tag tag-error` },
+        medium: { text: `中優先`, cls: `tag tag-warning` },
+        low: { text: `低優先`, cls: `tag tag-neutral` }
+      };
+
+      container.innerHTML = filtered.map((t) => {
+        const prio = priorityMap[t.priority] || priorityMap.medium;
+        return `
+          <div class="todo-item ${t.done ? `is-done` : ``}">
+            <label class="todo-check-wrap" aria-label="標記「${escapeHtml(t.title)}」為已完成">
+              <input type="checkbox" class="todo-checkbox" ${t.done ? `checked` : ``} onchange="toggleTodo('${escapeHtml(t.id)}')">
+            </label>
+            <div>
+              <div class="todo-title" style="font-weight: 500;">${escapeHtml(t.title)}</div>
+              <div class="todo-meta">
+                <span class="tag">${escapeHtml(t.workstream)}</span>
+                <span class="${prio.cls}">${prio.text}</span>
+                <span class="label-mono">執行：${escapeHtml(t.owner)}</span>
+                <span class="label-mono">期限：${escapeHtml(t.date)}</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-danger-ghost" aria-label="刪除此項" onclick="deleteTodo('${escapeHtml(t.id)}')">
+              <i data-lucide="trash-2" aria-hidden="true"></i>
+            </button>
+          </div>
+        `;
+      }).join(``);
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function updateTodoKpi() {
+      const total = appState.todos.length;
+      const done = appState.todos.filter((t) => t.done).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      const countEl = document.getElementById(`kpi-todo-count`);
+      const pctEl = document.getElementById(`kpi-todo-pct`);
+      const barEl = document.getElementById(`kpi-todo-bar`);
+      const capEl = document.getElementById(`kpi-todo-caption`);
+
+      if (countEl) countEl.textContent = `${done} / ${total}`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (capEl) capEl.textContent = total === done && total > 0 ? `所有追蹤事項皆已完成` : `尚餘 ${total - done} 項待追蹤推進`;
+    }
+
+    function toggleTodo(id) {
+      const item = appState.todos.find((t) => t.id === id);
+      if (!item) return;
+      item.done = !item.done;
+      renderTodos();
+      persistState();
+    }
+
+    function deleteTodo(id) {
+      appState.todos = appState.todos.filter((t) => t.id !== id);
+      renderTodos();
+      persistState();
+    }
+
+    function handleAddTodo(event) {
+      event.preventDefault();
+      const titleEl = document.getElementById(`new-todo-title`);
+      const errEl = document.getElementById(`new-todo-error`);
+      const wsEl = document.getElementById(`new-todo-ws`);
+      const ownerEl = document.getElementById(`new-todo-owner`);
+      const dateEl = document.getElementById(`new-todo-date`);
+      const prioEl = document.getElementById(`new-todo-priority`);
+
+      if (!titleEl) return;
+      const titleVal = titleEl.value.trim();
+
+      if (titleVal.length < 4) {
+        titleEl.classList.add(`is-error`);
+        if (errEl) errEl.textContent = `請輸入至少 4 個字的具體執行事項內容。`;
+        return;
+      }
+
+      titleEl.classList.remove(`is-error`);
+      if (errEl) errEl.textContent = ``;
+
+      appState.todos.unshift({
+        id: `custom-${Date.now()}`,
+        title: titleVal,
+        workstream: wsEl ? wsEl.value : `羊奶還原奶產線`,
+        owner: ownerEl ? ownerEl.value : `阿琪`,
+        date: dateEl && dateEl.value ? dateEl.value : `2026-12-31`,
+        priority: prioEl ? prioEl.value : `medium`,
+        done: false
+      });
+
+      titleEl.value = ``;
+      renderTodos();
+      persistState();
+    }
+
+    function clearTodoFilters() {
+      const s = document.getElementById(`todo-filter-status`);
+      const o = document.getElementById(`todo-filter-owner`);
+      if (s) s.value = `all`;
+      if (o) o.value = `all`;
+      renderTodos();
+    }
+
+    // Two-step inline reset confirmation (no confirm() dialog)
+    function handleResetState(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true"></i><span>再次點擊確認重設</span>`;
+        if (window.lucide && typeof window.lucide.createIcons === `function`) {
+          window.lucide.createIcons();
+        }
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>重設追蹤紀錄</span>`;
+            if (window.lucide && typeof window.lucide.createIcons === `function`) {
+              window.lucide.createIcons();
+            }
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>重設追蹤紀錄</span>`;
+      appState = {
+        activeTab: `all`,
+        chartMode: `capex`,
+        sim: { volume: 30, days: 2, hours: 6, bottleSize: 1000, preset: `goat-y1` },
+        todos: cloneDefaults()
+      };
+      applySimValuesToDom();
+      updatePresetHighlight();
+      setWorkstreamTab(`all`);
+      switchChartMode(`capex`);
+      updateSimulator();
+      renderTodos();
+      persistState(`已重設為預設交流基準`);
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // 8. CSV EXPORT (via notebookAppApi.triggerFileDownload with fallback)
+    // =========================================================================
+    function exportDashboardCsv() {
+      const lines = [
+        [`類別`, `項目/事項`, `執行人員`, `計畫日期`, `狀態/優先`, `詳細或困難點說明`].map(csvEscape).join(`,`)
+      ];
+
+      WORKSTREAMS.forEach((ws) => {
+        lines.push([
+          `核心專案`,
+          ws.title,
+          ws.owners,
+          ws.targetDate,
+          ws.tag,
+          `${ws.summary}｜困難點：${ws.challenges}`
+        ].map(csvEscape).join(`,`));
+      });
+
+      appState.todos.forEach((t) => {
+        lines.push([
+          `待辦追蹤-${t.workstream}`,
+          t.title,
+          t.owner,
+          t.date,
+          t.done ? `已完成` : `待處理 (${t.priority})`,
+          ``
+        ].map(csvEscape).join(`,`));
+      });
+
+      const csvContent = `\uFEFF` + lines.join(`\r\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `乳品殺菌與包裝技術交流_專案決策清單.csv`
+        });
+      }
+      const indicator = document.getElementById(`save-indicator`);
+      if (indicator) indicator.textContent = `已觸發 CSV 報告匯出`;
+    }
+
+    // =========================================================================
+    // 9. HELPERS & BOOTSTRAP
+    // =========================================================================
+    function clampNum(val, min, max, fallback) {
+      const n = Number(val);
+      if (Number.isNaN(n)) return fallback;
+      return Math.max(min, Math.min(max, n));
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function csvEscape(str) {
+      const s = String(str ?? ``).replace(/"/g, `""`);
+      return `"${s}"`;
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.activeTab) appState.activeTab = saved.activeTab;
+            if (saved.chartMode) appState.chartMode = saved.chartMode;
+            if (saved.sim && typeof saved.sim === `object`) {
+              appState.sim = { ...appState.sim, ...saved.sim };
+            }
+            if (Array.isArray(saved.todos) && saved.todos.length > 0) {
+              appState.todos = saved.todos;
+            }
+          }
+        }
+      } catch (err) {
+        // Fallback silently to default state
+      }
+
+      document.querySelectorAll(`[data-ws-tab]`).forEach((btn) => {
+        btn.classList.toggle(`is-active`, btn.dataset.wsTab === appState.activeTab);
+      });
+      document.querySelectorAll(`[data-chart-mode]`).forEach((btn) => {
+        btn.classList.toggle(`is-active`, btn.dataset.chartMode === appState.chartMode);
+      });
+
+      applySimValuesToDom();
+      updatePresetHighlight();
+      renderWorkstreams();
+      updateSimulator();
+      renderChart();
+      renderCompatTable();
+      renderTodos();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
 </body>
 </html>
